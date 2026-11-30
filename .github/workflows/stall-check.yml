@@ -1,0 +1,15 @@
+name: 멈춤 감지
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/stall_check.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}

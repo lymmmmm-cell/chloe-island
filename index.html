@@ -204,6 +204,21 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 .job-bar i{display:block;height:100%;background:#7FB77E}
 .job-s{font-size:12px;color:var(--sub)}
 .joblabel{font-size:12px;fill:#3F5E3F;font-weight:700;paint-order:stroke;stroke:rgba(255,253,245,.9);stroke-width:3px}
+
+.job.stalled{border-color:#E86A6A}
+.ideas{background:var(--card);border:2.5px solid var(--card-line);border-radius:20px;padding:12px 14px;margin:0 0 16px}
+.ideas-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:17px;color:var(--ink)}
+.idea-add{border:0;background:#5E9A5E;color:#fff;border-radius:12px;padding:4px 12px;font-size:14px;cursor:pointer}
+.idea-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.idea{flex:0 0 auto;width:210px;border:2px dashed var(--card-line);border-radius:14px;padding:9px 11px;display:flex;flex-direction:column;gap:5px;color:var(--ink)}
+.idea.done{opacity:.55;border-style:solid}
+.idea-t{font-weight:700;font-size:14px}
+.idea-m{font-size:12px;color:var(--sub);white-space:pre-wrap}
+.idea-tag{font-size:11px;font-weight:600;background:#EAF5E6;color:#4C7F4C;border-radius:8px;padding:0 6px}
+.idea-go{margin-top:auto;align-self:flex-start;border:0;background:#F7E7B4;color:#6E5238;border-radius:10px;padding:3px 10px;font-size:13px;cursor:pointer}
+.idea-empty{font-size:13px;color:var(--sub);padding:4px 2px}
+.ask-box .fld{width:100%;box-sizing:border-box;border:2px solid var(--card-line);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;color:#333;margin:0 0 10px}
+.chk{display:flex;gap:6px;align-items:center;justify-content:center;font-size:14px;color:var(--ink);margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -227,6 +242,7 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
   <section class="office" aria-label="에이전트 사무실"><div id="office"></div></section>
 
   <section class="jobs" id="jobs" hidden></section>
+  <section class="ideas" id="ideas"><div class="ideas-head"><span class="jua">📝 다음에 쓸 글</span><button class="idea-add jua" type="button" data-idea-add>+ 글감 추가</button></div><div class="idea-list" id="ideaList"></div></section>
   <section class="village" id="village"></section>
 
   <section class="lower">
@@ -689,6 +705,7 @@ async function load(){
   const keys=(hasIndex&&Array.isArray(window.PIPELINE_INDEX))?window.PIPELINE_INDEX:[];
   window.PIPELINE_JOBS=window.PIPELINE_JOBS||{};
   await Promise.all(keys.map(k=>loadScript("status/jobs/"+encodeURIComponent(k)+".js")));
+  window.PIPELINE_IDEAS=null; await loadScript("status/ideas.js","ideaScript"); renderIdeas(window.PIPELINE_IDEAS||[]);
   const legacyOk=await loadScript("status/status.js","statusScript");
   let jobs=keys.map(k=>window.PIPELINE_JOBS[k]).filter(Boolean);
   const L=window.PIPELINE_STATUS;
@@ -697,6 +714,9 @@ async function load(){
   jobs.sort((a,b)=>(jobActive(b)-jobActive(a))||String(b.updated||"").localeCompare(String(a.updated||"")));
   renderAll(jobs);
 }
+const STALL_MIN=30;
+function stalledMin(j){ if(!(j.stages||[]).some(s=>s.state==="running")) return 0;
+  const t=new Date(j.updated); if(isNaN(t)) return 0; const m=Math.round((Date.now()-t)/60000); return m>=STALL_MIN?m:0; }
 function shortTopic(t){t=String(t||"");t=t.replace(/\s*\(.*?\)\s*/g," ").trim();return t.length>9?t.slice(0,9)+"…":t;}
 function renderAll(jobs){
   const keyOf=j=>j.keyword||j.topic;
@@ -708,7 +728,7 @@ function renderAll(jobs){
     let best=null, bestJob=null;
     jobs.forEach(j=>{const s=(j.stages||[]).find(x=>x.id===id); if(!s) return;
       if(ACTIVE.includes(s.state) && (!best || RANK[s.state]>RANK[best.state])){best=s;bestJob=j;}});
-    if(best){ office[id]=best; if(jobs.length>1) labels[id]=shortTopic(bestJob.topic); }
+    if(best){ office[id]=best; const sm=best.state==="running"?stalledMin(bestJob):0; if(jobs.length>1||sm) labels[id]=(sm?"⚠️ "+sm+"분째 조용":"")+(sm&&jobs.length>1?" · ":"")+(jobs.length>1?shortTopic(bestJob.topic):""); }
     else office[id]=(focus.stages||[]).find(x=>x.id===id)||{state:"idle"};
   });
   // 작업 목록
@@ -717,8 +737,9 @@ function renderAll(jobs){
   box.innerHTML = jobs.map(j=>{
     const n=ORDER.filter(id=>["done","skipped"].includes(((j.stages||[]).find(s=>s.id===id)||{}).state)).length;
     const cur=(j.stages||[]).find(s=>ACTIVE.includes(s.state));
-    const tag = cur ? `${AGENTS[cur.id].nick} ${STATE_LABEL[cur.state]}` : (n===ORDER.length?"🎉 완성":"대기");
-    return `<button class="job${j===focus?" on":""}${cur&&cur.state==="blocked"?" ask-me":""}" type="button" data-job="${esc(keyOf(j))}">
+    const sm=stalledMin(j);
+    const tag = sm ? `⚠️ ${sm}분째 소식 없음` : cur ? `${AGENTS[cur.id].nick} ${STATE_LABEL[cur.state]}` : (n===ORDER.length?"🎉 완성":"대기");
+    return `<button class="job${j===focus?" on":""}${cur&&cur.state==="blocked"?" ask-me":""}${sm?" stalled":""}" type="button" data-job="${esc(keyOf(j))}">
       <span class="job-t">${esc(j.topic||keyOf(j))}</span>
       <span class="job-bar"><i style="width:${n/ORDER.length*100}%"></i></span>
       <span class="job-s">${n}/${ORDER.length} · ${esc(tag)}</span></button>`;
@@ -726,6 +747,59 @@ function renderAll(jobs){
   render(focus, office, labels);
   jobs.forEach(j=>{ if(j!==focus) maybeCelebrate(j, Object.fromEntries((j.stages||[]).map(s=>[s.id,s])), ORDER.filter(id=>["done","skipped"].includes(((j.stages||[]).find(s=>s.id===id)||{}).state)).length); });
 }
+/* ---------- 글감 보관함 ---------- */
+let IDEAS=[];
+function renderIdeas(items){
+  IDEAS=items; const box=document.getElementById("ideaList");
+  const wait=items.filter(i=>!i.started), started=items.filter(i=>i.started).slice(-3);
+  const key=JSON.stringify(items); if(box.dataset.k===key) return; box.dataset.k=key;
+  box.innerHTML = (wait.length?wait.map(i=>`<div class="idea">
+      <div class="idea-t">${esc(i.title)}${i.shorts?' <span class="idea-tag">쇼츠</span>':""}${i.photo?' <span class="idea-tag">📷 '+esc(i.photo)+'</span>':""}</div>
+      ${i.memo?`<div class="idea-m">${esc(i.memo)}</div>`:""}
+      <button class="idea-go jua" type="button" data-idea-go="${i.id}">이걸로 시작 ▶</button></div>`).join("")
+    : `<div class="idea-empty">아직 글감이 없어요. 생각날 때 + 글감 추가로 적어 두세요.</div>`)
+    + started.map(i=>`<div class="idea done"><div class="idea-t">${esc(i.title)}</div><div class="idea-m">${esc(i.started)} 시작함</div></div>`).join("");
+}
+function composeBox(title, sub, fields, build){
+  let m=document.getElementById("askBox"); if(m) m.remove();
+  m=document.createElement("div"); m.id="askBox";
+  m.innerHTML=`<div class="cel-box ask-box" role="dialog" aria-label="${esc(title)}">
+    <div class="jua cel-title">${title}</div><div class="cel-topic">${sub}</div>
+    ${fields.map(f=>f.area?`<textarea id="${f.id}" rows="3" placeholder="${esc(f.ph)}">${esc(f.val||"")}</textarea>`
+      :f.check?`<label class="chk"><input type="checkbox" id="${f.id}" ${f.val?"checked":""}> ${esc(f.ph)}</label>`
+      :`<input id="${f.id}" class="fld" type="text" placeholder="${esc(f.ph)}" value="${esc(f.val||"")}" autocomplete="off">`).join("")}
+    <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-send" type="button">복사하고 Claude 열기</button></div>
+    <div class="cel-note" id="askNote">Claude 앱이 열리면 이 프로젝트 대화창에 붙여넣기만 하면 돼요.</div></div>`;
+  document.body.appendChild(m);
+  const close=()=>m.remove(); m.querySelector(".ask-cancel").onclick=close; m.onclick=e=>{if(e.target===m) close();};
+  const v=id=>{const el=m.querySelector("#"+id); return el.type==="checkbox"?el.checked:el.value.trim();};
+  setTimeout(()=>{const f=m.querySelector("input.fld,textarea"); if(f) f.focus();},50);
+  m.querySelector(".ask-send").onclick=async()=>{
+    const text=build(v); if(!text) return;
+    let ok=false; try{await navigator.clipboard.writeText(text);ok=true;}catch(e){}
+    if(!ok){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{ok=document.execCommand("copy");}catch(e){}t.remove();}
+    document.getElementById("askNote").textContent = ok ? "복사했어요! Claude 대화창에 붙여넣어 주세요." : "복사가 안 됐어요. 직접 복사해 주세요: "+text;
+    window.open("https://claude.ai/","_blank");
+  };
+}
+function ideaAdd(){
+  composeBox("📝 글감 추가","생각난 글감을 적어 두면 목록에 들어가요",[
+    {id:"iT",ph:"업체명·여행지 (예: 성수 신상 카페 3곳)"},{id:"iM",ph:"메모 (선택): 방문일, 협찬 여부, 꼭 넣을 내용",area:1},
+    {id:"iP",ph:"사진 폴더 (선택) 예) 성수카페"},{id:"iS",ph:"쇼츠도 만들기",check:1}],
+    v=>{ if(!v("iT")) return ""; const ph=v("iP").replace(/^블로그사진\//,"");
+      return `[글감 추가] 제목: ${v("iT")}${v("iM")?" / 메모: "+v("iM"):""}${ph?" / 사진: 블로그사진/"+ph:""}${v("iS")?" / 쇼츠: 예":""}`; });
+}
+function ideaGo(id){
+  const i=IDEAS.find(x=>String(x.id)===String(id)); if(!i) return;
+  composeBox("▶ 새 글 시작", esc(i.title), [
+    {id:"gM",ph:"추가로 부탁할 내용 (선택)",area:1,val:i.memo||""},{id:"gP",ph:"사진 폴더 (선택)",val:i.photo||""},{id:"gS",ph:"쇼츠도 만들기",check:1,val:!!i.shorts}],
+    v=>{ const ph=v("gP").replace(/^블로그사진\//,"");
+      return `[새 글 시작] ${i.title}${v("gM")?" / "+v("gM"):""}${ph?` / 사진: 블로그사진/${ph}`:""}${v("gS")?" / 쇼츠도 만들어 줘":" / 쇼츠는 안 만들어도 돼"} (글감 ${i.id}번)`; });
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-idea-add]")){ ideaAdd(); return; }
+  const g=e.target.closest("[data-idea-go]"); if(g){ ideaGo(g.dataset.ideaGo); return; }
+});
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-job]"); if(!b) return;
   FOCUS=b.dataset.job; try{localStorage.setItem("focusJob",FOCUS);}catch(e){}
