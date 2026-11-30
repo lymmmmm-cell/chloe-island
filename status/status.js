@@ -4,7 +4,7 @@ window.PIPELINE_STATUS = {
   "demo": false,
   "topic": "도쿄에서 가와구치코 가는 법 (후지산 뷰, 정보성)",
   "keyword": "도쿄-가와구치코",
-  "updated": "2026-11-30T21:21:00+09:00",
+  "updated": "2026-11-30T21:25:00+09:00",
   "stages": [
     {
       "id": "researcher",
@@ -18,16 +18,20 @@ window.PIPELINE_STATUS = {
     },
     {
       "id": "writer",
-      "state": "running",
-      "message": "정보성 초안 작성 중 (제휴 링크 자리 포함)",
-      "outputs": [],
-      "started": "21:21"
+      "state": "done",
+      "message": "초안 완성 (약 5,200자, 사진 자리 6, 정보 카드 4, 제휴 자리 8)",
+      "outputs": [
+        "draft/도쿄-가와구치코.md"
+      ],
+      "started": "21:21",
+      "finished": "21:25"
     },
     {
       "id": "image-maker",
-      "state": "idle",
-      "message": "대기",
-      "outputs": []
+      "state": "running",
+      "message": "정보 카드 4장 제작 중",
+      "outputs": [],
+      "started": "21:25"
     },
     {
       "id": "assembler",
@@ -57,6 +61,16 @@ window.PIPELINE_STATUS = {
       "time": "21:21",
       "agent": "writer",
       "text": "초안 작성 시작"
+    },
+    {
+      "time": "21:25",
+      "agent": "writer",
+      "text": "초안 저장: draft/도쿄-가와구치코.md"
+    },
+    {
+      "time": "21:25",
+      "agent": "image-maker",
+      "text": "정보 카드 작업 시작"
     }
   ],
   "tts": {
