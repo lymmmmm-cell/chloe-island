@@ -184,6 +184,15 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 @keyframes celHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){#celebrate,.cel-box,.cel-faces svg{animation:none}}
 [hidden]{display:none!important}
+
+.seat[data-id]{cursor:pointer}
+.card{position:relative}
+.ask{position:absolute;top:10px;right:10px;border:0;background:#EAF5E6;color:#4C7F4C;border-radius:12px;padding:3px 10px;font-size:13px;cursor:pointer}
+.ask:hover{background:#D7EED0}
+#askBox{position:fixed;inset:0;background:rgba(40,60,40,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.ask-box textarea{width:100%;box-sizing:border-box;border:2px solid var(--card-line);border-radius:14px;padding:10px;font:inherit;font-size:15px;background:#fff;color:#333;resize:vertical;margin-bottom:10px}
+.ask-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ask-cancel{background:#B9AE9C}
 </style>
 </head>
 <body>
@@ -442,7 +451,7 @@ function tulips(x,y,n){
 function station(id,st,cx,i){
   const c=AGENTS[id], gy=262;
   const ch=character(id,st).replace('<svg class="char"',`<svg class="who" x="${cx-74}" y="${gy-118}" width="122" height="122"`);
-  return `<g class="seat" data-s="${st}">
+  return `<g class="seat" data-s="${st}" data-id="${id}" role="button" aria-label="${AGENTS[id].nick}에게 지시하기">
     ${prop(id,st,cx,gy)}
     ${signBoard(st,cx+6,gy-170)}
     ${ch}
@@ -547,8 +556,9 @@ function render(d){
         ? `<li><a href="${encodeURI(o)}" target="_blank" title="${esc(o)}">${esc(name)}</a></li>`
         : `<li title="Mac 상황판에서 열 수 있어요">${esc(name)}</li>`;
     }).join("");
-    return `<article class="card" data-s="${st}">
+    return `<article class="card" data-s="${st}" data-id="${id}">
       <span class="step">${i+1}단계</span>
+      <button class="ask jua" type="button" data-ask="${id}">💬 지시하기</button>
       <div class="head">${miniFace(id)}<div><div class="name jua">${c.nick} <span style="font-size:14px;color:var(--sub)">· ${c.label}</span></div>
       <div class="role" style="margin:0;text-align:left">${c.role}</div></div></div>
       <span class="state">${STATE_LABEL[st]}</span>
@@ -607,6 +617,40 @@ function maybeCelebrate(d, byId, done){
   m.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem(key,"1");}catch(e){}}));
   const t0=document.title; let n=0; const iv=setInterval(()=>{document.title=(n++%2)?t0:"🎉 완성! "+t0; if(n>20||!document.getElementById("celebrate")){clearInterval(iv);document.title=t0;}},1000);
 }
+
+/* 캐릭터를 누르면 지시문을 써서 Claude 앱으로 보낸다 (복사 후 앱 열기) */
+function openAsk(id){
+  const c=AGENTS[id]; if(!c) return;
+  const d=window.PIPELINE_STATUS||{};
+  let m=document.getElementById("askBox"); if(m) m.remove();
+  m=document.createElement("div"); m.id="askBox";
+  m.innerHTML=`<div class="cel-box ask-box" role="dialog" aria-label="${c.nick}에게 지시하기">
+    <div class="cel-faces">${miniFace(id)}</div>
+    <div class="jua cel-title">${c.nick}에게 부탁하기</div>
+    <div class="cel-topic">${c.label} · ${esc(d.topic||"주제 없음")}</div>
+    <textarea id="askText" rows="4" placeholder="예) 초안 도입부를 더 짧고 친근하게 바꿔 줘"></textarea>
+    <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-send" type="button">복사하고 Claude 열기</button></div>
+    <div class="cel-note" id="askNote">Claude 앱이 열리면 이 프로젝트 대화창에 붙여넣기만 하면 돼요.</div></div>`;
+  document.body.appendChild(m);
+  const ta=m.querySelector("#askText"); setTimeout(()=>ta.focus(),50);
+  const close=()=>m.remove();
+  m.querySelector(".ask-cancel").onclick=close;
+  m.onclick=e=>{ if(e.target===m) close(); };
+  m.querySelector(".ask-send").onclick=async()=>{
+    const body=ta.value.trim(); if(!body){ ta.focus(); return; }
+    const text=`[${c.nick}(${id})에게] ${d.topic?"주제: "+d.topic+" / ":""}${body}`;
+    let ok=false;
+    try{ await navigator.clipboard.writeText(text); ok=true; }catch(e){}
+    if(!ok){ const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t); t.select(); try{ok=document.execCommand("copy");}catch(e){} t.remove(); }
+    document.getElementById("askNote").textContent = ok ? "복사했어요! Claude 대화창에 붙여넣어 주세요." : "복사가 안 됐어요. 위 글을 길게 눌러 직접 복사해 주세요.";
+    window.open("https://claude.ai/","_blank");
+  };
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("a")) return;
+  const b=e.target.closest("[data-ask]"); if(b){ openAsk(b.dataset.ask); return; }
+  const seat=e.target.closest(".seat[data-id]"); if(seat) openAsk(seat.dataset.id);
+});
 /* file:// 에서도 되도록 script 태그로 상태 파일을 다시 읽는다 */
 function load(){
   const old=document.getElementById("statusScript"); if(old) old.remove();
