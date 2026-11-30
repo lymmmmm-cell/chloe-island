@@ -4,7 +4,7 @@ window.PIPELINE_STATUS = {
   demo: false,
   topic: "해논미역 일산직영점",
   keyword: "애니골-해논미역",
-  updated: "2026-11-30T15:08:00+09:00",
+  updated: "2026-11-30T15:20:00+09:00",
   stages: [
     { id: "researcher",   state: "done",    message: "업체 정보, 현장 메모 정리", started: "14:24", finished: "14:30",
       outputs: ["research/애니골-해논미역.md", "research/애니골-해논미역-현장메모.md"] },
@@ -14,7 +14,7 @@ window.PIPELINE_STATUS = {
       outputs: ["assets/애니골-해논미역/07-hours-guide.png", "assets/애니골-해논미역/17-selfbar-tips.png"] },
     { id: "assembler",    state: "done",    message: "발행본, 할 일 목록 완성", finished: "15:02",
       outputs: ["publish/애니골-해논미역.md", "publish/애니골-해논미역-할일.md"] },
-    { id: "shorts-maker", state: "running", message: "쇼츠 영상 만드는 중", started: "15:02",
+    { id: "shorts-maker", state: "done",    message: "쇼츠 완성 (클립 24초, 최종 47초)", started: "15:02", finished: "15:20",
       outputs: ["shorts/애니골-해논미역/clip.mp4", "shorts/애니골-해논미역/final.mp4"] }
   ],
   log: [
@@ -23,7 +23,8 @@ window.PIPELINE_STATUS = {
     { time: "14:43", agent: "writer",       text: "블로그 초안 저장" },
     { time: "15:02", agent: "image-maker",  text: "정보 카드 2장 저장" },
     { time: "15:02", agent: "assembler",    text: "발행본과 할 일 목록 저장" },
-    { time: "15:06", agent: "shorts-maker", text: "영상 파일 생성, 마무리 작업 중" }
+    { time: "15:06", agent: "shorts-maker", text: "영상 파일 생성, 마무리 작업 중" },
+    { time: "15:20", agent: "shorts-maker", text: "쇼츠 완성: final.mp4 47초" }
   ],
   tts: { month: "2026-11", used: 1848, limit: 1000000, voice: "Chirp3-HD Leda" }
 };
