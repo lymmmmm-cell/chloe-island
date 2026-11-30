@@ -1,0 +1,101 @@
+// job_status.py가 만든 파일. 직접 고치지 마세요.
+(window.PIPELINE_JOBS = window.PIPELINE_JOBS || {})["공덕-규도"] = {
+ "demo": false,
+ "topic": "규도 마포공덕 본점 (공덕 규카츠)",
+ "keyword": "공덕-규도",
+ "updated": "2026-11-30T17:50:00+09:00",
+ "stages": [
+  {
+   "id": "researcher",
+   "state": "done",
+   "message": "업체 정보 조사 완료",
+   "started": "17:05",
+   "finished": "17:11",
+   "outputs": [
+    "research/공덕-규도.md",
+    "research/공덕-규도-현장메모.md"
+   ]
+  },
+  {
+   "id": "writer",
+   "state": "done",
+   "message": "블로그 초안 완성 (사진 마커 24, 정보 카드 1)",
+   "started": "17:12",
+   "finished": "17:20",
+   "outputs": [
+    "draft/공덕-규도.md"
+   ]
+  },
+  {
+   "id": "image-maker",
+   "state": "done",
+   "message": "정보 카드 1장, 사진 24장 연결",
+   "started": "17:25",
+   "finished": "17:35",
+   "outputs": [
+    "assets/공덕-규도/02-info-card.png"
+   ]
+  },
+  {
+   "id": "assembler",
+   "state": "done",
+   "message": "네이버 붙여넣기용 HTML 발행본 완성",
+   "started": "17:36",
+   "finished": "17:50",
+   "outputs": [
+    "publish/공덕-규도.html",
+    "publish/공덕-규도.md",
+    "publish/공덕-규도-할일.md"
+   ]
+  },
+  {
+   "id": "shorts-maker",
+   "state": "skipped",
+   "message": "이번엔 쇼츠 요청 없음",
+   "outputs": []
+  }
+ ],
+ "log": [
+  {
+   "time": "17:00",
+   "agent": "researcher",
+   "text": "규도: 사진 55장·영상 17개 정리, 현장 메모 작성"
+  },
+  {
+   "time": "17:11",
+   "agent": "researcher",
+   "text": "리서치 완료, 협찬(할인) 확인됨"
+  },
+  {
+   "time": "17:20",
+   "agent": "writer",
+   "text": "초안 저장: draft/공덕-규도.md"
+  },
+  {
+   "time": "17:25",
+   "agent": "image-maker",
+   "text": "정보 카드 작업 시작"
+  },
+  {
+   "time": "17:35",
+   "agent": "image-maker",
+   "text": "정보 카드 저장, 마커 25개 치환"
+  },
+  {
+   "time": "17:36",
+   "agent": "assembler",
+   "text": "발행본 조립 시작"
+  },
+  {
+   "time": "17:50",
+   "agent": "assembler",
+   "text": "발행본·할 일 목록·HTML 저장 (고지는 본문 문장으로)"
+  }
+ ],
+ "tts": {
+  "month": "2026-11",
+  "used": 1848,
+  "limit": 1000000,
+  "voice": "Chirp3-HD Leda"
+ }
+};

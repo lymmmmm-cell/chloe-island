@@ -194,6 +194,16 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 .ask-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .ask-cancel{background:#B9AE9C}
 #askPhoto{width:100%;box-sizing:border-box;border:2px solid var(--card-line);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;color:#333;margin:-2px 0 10px}
+
+.jobs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 14px;scrollbar-width:thin}
+.job{flex:0 0 auto;min-width:170px;max-width:240px;text-align:left;background:var(--card);border:2.5px solid var(--card-line);border-radius:16px;padding:8px 12px;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:5px}
+.job.on{border-color:#7FB77E;box-shadow:0 4px 0 rgba(94,154,94,.25)}
+.job.ask-me{border-color:#F2A541}
+.job-t{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-bar{height:6px;border-radius:4px;background:rgba(0,0,0,.08);overflow:hidden}
+.job-bar i{display:block;height:100%;background:#7FB77E}
+.job-s{font-size:12px;color:var(--sub)}
+.joblabel{font-size:12px;fill:#3F5E3F;font-weight:700;paint-order:stroke;stroke:rgba(255,253,245,.9);stroke-width:3px}
 </style>
 </head>
 <body>
@@ -216,6 +226,7 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 
   <section class="office" aria-label="에이전트 사무실"><div id="office"></div></section>
 
+  <section class="jobs" id="jobs" hidden></section>
   <section class="village" id="village"></section>
 
   <section class="lower">
@@ -449,7 +460,7 @@ function tulips(x,y,n){
   }
   return out;
 }
-function station(id,st,cx,i){
+function station(id,st,cx,i,label){
   const c=AGENTS[id], gy=262;
   const ch=character(id,st).replace('<svg class="char"',`<svg class="who" x="${cx-74}" y="${gy-118}" width="122" height="122"`);
   return `<g class="seat" data-s="${st}" data-id="${id}" role="button" aria-label="${AGENTS[id].nick}에게 지시하기">
@@ -458,11 +469,13 @@ function station(id,st,cx,i){
     ${ch}
     <g transform="translate(${cx-13} ${gy+16})"><rect x="-30" y="-11" width="60" height="22" rx="11" fill="rgba(255,253,245,.92)" stroke="#D9C9A8" stroke-width="2"/>
       <text class="nameplate" x="0" y="5" text-anchor="middle">${c.nick}</text></g>
+    ${label?`<text class="joblabel" x="${cx-13}" y="${gy+44}" text-anchor="middle">${esc(label)}</text>`:""}
   </g>`;
 }
-function renderOffice(byId){
+function renderOffice(byId,labels){
+  labels=labels||{};
   const xs=[110,300,490,680,870];
-  const seats=ORDER.map((id,i)=>{const s=byId[id]||{}; const st=STATE_LABEL[s.state]?s.state:"idle"; return station(id,st,xs[i],i);}).join("");
+  const seats=ORDER.map((id,i)=>{const s=byId[id]||{}; const st=STATE_LABEL[s.state]?s.state:"idle"; return station(id,st,xs[i],i,labels[id]);}).join("");
   let papers="";
   ORDER.forEach((id,i)=>{
     if(i===ORDER.length-1) return;
@@ -531,7 +544,7 @@ function renderOffice(byId){
 /* ---------- 렌더링 ---------- */
 function esc(s){return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 let lastKey="";
-function render(d){
+function render(d, office, labels){
   document.getElementById("errload").style.display="none";
   document.getElementById("demo").hidden = !d.demo;
   document.getElementById("topic").innerHTML = d.topic
@@ -542,11 +555,11 @@ function render(d){
     document.getElementById("updated").textContent = `마지막 소식 ${isNaN(t)?d.updated:t.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"})} (${ago})`;
   }
   // 내용이 바뀌었을 때만 다시 그려서 애니메이션이 끊기지 않게
-  const key=JSON.stringify([d.stages,d.log,d.tts,d.topic,d.keyword]);
+  const key=JSON.stringify([d.stages,d.log,d.tts,d.topic,d.keyword,office,labels]);
   if(key===lastKey) return; lastKey=key;
 
   const byId = Object.fromEntries((d.stages||[]).map(s=>[s.id,s]));
-  renderOffice(byId);
+  renderOffice(office||byId, labels);
   document.getElementById("village").innerHTML = ORDER.map((id,i)=>{
     const c=AGENTS[id], s=byId[id]||{state:"idle"}, st=STATE_LABEL[s.state]?s.state:"idle";
     const say = st==="running"? (s.message||"일하는 중…") : st==="blocked"? "잠깐만요!" : st==="done"? "완성!" : st==="error"? "도와주세요…" : st==="skipped"? "쉬는 중" : "쿨쿨…";
@@ -622,7 +635,7 @@ function maybeCelebrate(d, byId, done){
 /* 캐릭터를 누르면 지시문을 써서 Claude 앱으로 보낸다 (복사 후 앱 열기) */
 function openAsk(id){
   const c=AGENTS[id]; if(!c) return;
-  const d=window.PIPELINE_STATUS||{};
+  const d=CURRENT||{};
   let m=document.getElementById("askBox"); if(m) m.remove();
   m=document.createElement("div"); m.id="askBox";
   m.innerHTML=`<div class="cel-box ask-box" role="dialog" aria-label="${c.nick}에게 지시하기">
@@ -654,15 +667,70 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-ask]"); if(b){ openAsk(b.dataset.ask); return; }
   const seat=e.target.closest(".seat[data-id]"); if(seat) openAsk(seat.dataset.id);
 });
-/* file:// 에서도 되도록 script 태그로 상태 파일을 다시 읽는다 */
-function load(){
-  const old=document.getElementById("statusScript"); if(old) old.remove();
-  const s=document.createElement("script");
-  s.id="statusScript"; s.src="status/status.js?t="+Date.now();
-  s.onload=()=>{ if(window.PIPELINE_STATUS) render(window.PIPELINE_STATUS); };
-  s.onerror=()=>{ document.getElementById("errload").style.display="block"; };
-  document.head.appendChild(s);
+/* ---------- 여러 글 불러오기 ----------
+   status/index.js  : window.PIPELINE_INDEX = ["키워드", ...] (최근 글 순)
+   status/jobs/키워드.js : window.PIPELINE_JOBS["키워드"] = {...}
+   예전 방식 status/status.js 도 같이 읽어서 목록에 없으면 한 글로 보여 준다. */
+let CURRENT=null;
+let FOCUS=null; try{FOCUS=localStorage.getItem("focusJob");}catch(e){}
+const ACTIVE=["running","blocked","error"];
+const RANK={blocked:5,error:4,running:3,done:2,skipped:1,idle:0};
+function loadScript(src,id){return new Promise(res=>{
+  const old=id&&document.getElementById(id); if(old) old.remove();
+  const s=document.createElement("script"); if(id) s.id=id; s.src=src+"?t="+Date.now();
+  s.onload=()=>{res(true);}; s.onerror=()=>{res(false);};
+  document.head.appendChild(s); setTimeout(()=>s.remove(),2000);
+});}
+function jobDone(d){return ORDER.every(id=>["done","skipped"].includes(((d.stages||[]).find(s=>s.id===id)||{}).state));}
+function jobActive(d){return (d.stages||[]).some(s=>ACTIVE.includes(s.state));}
+async function load(){
+  window.PIPELINE_INDEX=null;
+  const hasIndex=await loadScript("status/index.js","idxScript");
+  const keys=(hasIndex&&Array.isArray(window.PIPELINE_INDEX))?window.PIPELINE_INDEX:[];
+  window.PIPELINE_JOBS=window.PIPELINE_JOBS||{};
+  await Promise.all(keys.map(k=>loadScript("status/jobs/"+encodeURIComponent(k)+".js")));
+  const legacyOk=await loadScript("status/status.js","statusScript");
+  let jobs=keys.map(k=>window.PIPELINE_JOBS[k]).filter(Boolean);
+  const L=window.PIPELINE_STATUS;
+  if(legacyOk&&L&&L.stages&&!keys.includes(L.keyword)&&!jobs.some(j=>j.topic===L.topic)) jobs.push(L);
+  if(!jobs.length){ if(!hasIndex&&!legacyOk) document.getElementById("errload").style.display="block"; return; }
+  jobs.sort((a,b)=>(jobActive(b)-jobActive(a))||String(b.updated||"").localeCompare(String(a.updated||"")));
+  renderAll(jobs);
 }
+function shortTopic(t){t=String(t||"");t=t.replace(/\s*\(.*?\)\s*/g," ").trim();return t.length>9?t.slice(0,9)+"…":t;}
+function renderAll(jobs){
+  const keyOf=j=>j.keyword||j.topic;
+  let focus=jobs.find(j=>keyOf(j)===FOCUS)||jobs[0];
+  CURRENT=focus;
+  // 마을: 캐릭터마다 지금 맡고 있는 글
+  const office={}, labels={};
+  ORDER.forEach(id=>{
+    let best=null, bestJob=null;
+    jobs.forEach(j=>{const s=(j.stages||[]).find(x=>x.id===id); if(!s) return;
+      if(ACTIVE.includes(s.state) && (!best || RANK[s.state]>RANK[best.state])){best=s;bestJob=j;}});
+    if(best){ office[id]=best; if(jobs.length>1) labels[id]=shortTopic(bestJob.topic); }
+    else office[id]=(focus.stages||[]).find(x=>x.id===id)||{state:"idle"};
+  });
+  // 작업 목록
+  const box=document.getElementById("jobs");
+  box.hidden = jobs.length<2;
+  box.innerHTML = jobs.map(j=>{
+    const n=ORDER.filter(id=>["done","skipped"].includes(((j.stages||[]).find(s=>s.id===id)||{}).state)).length;
+    const cur=(j.stages||[]).find(s=>ACTIVE.includes(s.state));
+    const tag = cur ? `${AGENTS[cur.id].nick} ${STATE_LABEL[cur.state]}` : (n===ORDER.length?"🎉 완성":"대기");
+    return `<button class="job${j===focus?" on":""}${cur&&cur.state==="blocked"?" ask-me":""}" type="button" data-job="${esc(keyOf(j))}">
+      <span class="job-t">${esc(j.topic||keyOf(j))}</span>
+      <span class="job-bar"><i style="width:${n/ORDER.length*100}%"></i></span>
+      <span class="job-s">${n}/${ORDER.length} · ${esc(tag)}</span></button>`;
+  }).join("");
+  render(focus, office, labels);
+  jobs.forEach(j=>{ if(j!==focus) maybeCelebrate(j, Object.fromEntries((j.stages||[]).map(s=>[s.id,s])), ORDER.filter(id=>["done","skipped"].includes(((j.stages||[]).find(s=>s.id===id)||{}).state)).length); });
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-job]"); if(!b) return;
+  FOCUS=b.dataset.job; try{localStorage.setItem("focusJob",FOCUS);}catch(e){}
+  lastKey=""; load();
+});
 load(); setInterval(load,3000);
 </script>
 </body>
