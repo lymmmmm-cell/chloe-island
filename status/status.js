@@ -4,7 +4,7 @@ window.PIPELINE_STATUS = {
   "demo": false,
   "topic": "도쿄에서 가와구치코 가는 법 (후지산 뷰, 정보성)",
   "keyword": "도쿄-가와구치코",
-  "updated": "2026-11-30T21:29:00+09:00",
+  "updated": "2026-11-30T21:31:00+09:00",
   "stages": [
     {
       "id": "researcher",
@@ -41,10 +41,15 @@ window.PIPELINE_STATUS = {
     },
     {
       "id": "assembler",
-      "state": "running",
-      "message": "발행본·붙여넣기용 HTML 조립 중",
-      "outputs": [],
-      "started": "21:29"
+      "state": "done",
+      "message": "네이버 붙여넣기용 HTML 발행본 완성 (제휴 자리 8, 사진 자리 6)",
+      "outputs": [
+        "publish/도쿄-가와구치코.html",
+        "publish/도쿄-가와구치코.md",
+        "publish/도쿄-가와구치코-할일.md"
+      ],
+      "started": "21:29",
+      "finished": "21:31"
     },
     {
       "id": "shorts-maker",
@@ -88,6 +93,11 @@ window.PIPELINE_STATUS = {
       "time": "21:29",
       "agent": "assembler",
       "text": "발행본 조립 시작"
+    },
+    {
+      "time": "21:31",
+      "agent": "assembler",
+      "text": "발행본·할 일 목록·HTML 저장"
     }
   ],
   "tts": {
