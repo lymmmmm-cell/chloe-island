@@ -15,7 +15,7 @@ window.PIPELINE_STATUS = {
     { id: "assembler",    state: "done",    message: "네이버 붙여넣기용 HTML 발행본 완성", started: "15:50", finished: "16:07",
       outputs: ["publish/애니골-해논미역.html", "publish/애니골-해논미역.md", "publish/애니골-해논미역-할일.md"] },
     { id: "shorts-maker", state: "done",    message: "예시 스타일로 완성 (쇼츠 22.7초, 클립 24.2초, BGM 없음)", started: "16:14", finished: "16:25",
-      outputs: ["shorts/애니골-해논미역/clip.mp4", "shorts/애니골-해논미역/final.mp4", "shorts/애니골-해논미역/caption.md"] }
+      outputs: ["shorts/애니골-해논미역/final-shorts.mp4", "shorts/애니골-해논미역/final-clip.mp4", "shorts/애니골-해논미역/caption.md"] }
   ],
   log: [
     { time: "14:24", agent: "researcher",   text: "리서치 시작: 해논미역 일산직영점" },
