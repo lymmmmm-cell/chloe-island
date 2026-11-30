@@ -80,6 +80,8 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 .outs{margin:0;padding:0;list-style:none;font-size:11.5px;color:var(--sub);word-break:break-all;width:100%;text-align:left}
 .outs li{padding-left:16px;position:relative}
 .outs li::before{content:"🍃";position:absolute;left:0;font-size:10px;top:2px}
+.outs a{color:var(--sub);text-decoration:underline dotted;text-underline-offset:2px}
+.outs a:hover{color:var(--ink)}
 .time{font-size:12px;color:var(--sub);margin-top:auto}
 
 .card[data-s="running"]{border-color:var(--run);transform:translateY(-4px)}
@@ -204,6 +206,7 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 </div>
 
 <script>
+const LOCAL = location.protocol==="file:"; // Mac에서 연 상황판이면 결과물 링크를 연다
 /* ---------- 캐릭터 (직접 그린 오리지널 동물 주민) ---------- */
 const AGENTS = {
   "researcher":   {nick:"부엉", label:"리서치",  role:"키워드 찾기·자료 정리", animal:"owl",      fur:"#C99B6E", face:"#FFF4E2", line:"#5E4330", cloth:"#7FB77E", stripe:"#5E9A5E"},
@@ -520,7 +523,12 @@ function render(d){
     const c=AGENTS[id], s=byId[id]||{state:"idle"}, st=STATE_LABEL[s.state]?s.state:"idle";
     const say = st==="running"? (s.message||"일하는 중…") : st==="blocked"? "잠깐만요!" : st==="done"? "완성!" : st==="error"? "도와주세요…" : st==="skipped"? "쉬는 중" : "쿨쿨…";
     const time = s.started ? `${esc(s.started)} 시작${s.finished?` · ${esc(s.finished)} 끝`:""}` : "";
-    const outs = (s.outputs||[]).map(o=>`<li>${esc(o)}</li>`).join("");
+    const outs = (s.outputs||[]).map(o=>{
+      const DIR={research:"자료",draft:"초안",assets:"이미지",publish:"발행본",shorts:"쇼츠"}; const parts=o.split("/"); const name=(DIR[parts[0]]?DIR[parts[0]]+" · ":"")+parts.pop();
+      return LOCAL
+        ? `<li><a href="${encodeURI(o)}" target="_blank" title="${esc(o)}">${esc(name)}</a></li>`
+        : `<li title="Mac 상황판에서 열 수 있어요">${esc(name)}</li>`;
+    }).join("");
     return `<article class="card" data-s="${st}">
       <span class="step">${i+1}단계</span>
       <div class="head">${miniFace(id)}<div><div class="name jua">${c.nick} <span style="font-size:14px;color:var(--sub)">· ${c.label}</span></div>
