@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "도쿄에서 가와구치코 가는 법 (후지산 뷰, 정보성)",
  "keyword": "도쿄-가와구치코",
- "updated": "2026-11-30T21:36:08+09:00",
+ "updated": "2026-11-30T21:36:11+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -40,9 +40,15 @@
   },
   {
    "id": "assembler",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "네이버 붙여넣기용 HTML 발행본 완성",
+   "outputs": [
+    "publish/도쿄-가와구치코.html",
+    "publish/도쿄-가와구치코.md",
+    "publish/도쿄-가와구치코-할일.md"
+   ],
+   "started": "21:36",
+   "finished": "21:36"
   },
   {
    "id": "shorts-maker",
@@ -77,6 +83,11 @@
    "time": "21:36",
    "agent": "shorts-maker",
    "text": "이번엔 쇼츠 요청 없음"
+  },
+  {
+   "time": "21:36",
+   "agent": "assembler",
+   "text": "네이버 붙여넣기용 HTML 발행본 완성"
   }
  ],
  "tts": {
