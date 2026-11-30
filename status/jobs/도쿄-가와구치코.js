@@ -3,13 +3,17 @@
  "demo": false,
  "topic": "도쿄에서 가와구치코 가는 법 (후지산 뷰, 정보성)",
  "keyword": "도쿄-가와구치코",
- "updated": "2026-11-30T21:35:51+09:00",
+ "updated": "2026-11-30T21:35:56+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "교통편·현지 이동·뷰 포인트 조사 완료",
+   "outputs": [
+    "research/도쿄-가와구치코.md"
+   ],
+   "started": "21:35",
+   "finished": "21:35"
   },
   {
    "id": "writer",
@@ -41,6 +45,11 @@
    "time": "21:35",
    "agent": "researcher",
    "text": "새 글 시작: 도쿄에서 가와구치코 가는 법 (후지산 뷰, 정보성)"
+  },
+  {
+   "time": "21:35",
+   "agent": "researcher",
+   "text": "교통편·현지 이동·뷰 포인트 조사 완료"
   }
  ],
  "tts": {
