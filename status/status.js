@@ -4,20 +4,24 @@ window.PIPELINE_STATUS = {
   "demo": false,
   "topic": "도쿄에서 가와구치코 가는 법 (후지산 뷰, 정보성)",
   "keyword": "도쿄-가와구치코",
-  "updated": "2026-11-30T21:10:00+09:00",
+  "updated": "2026-11-30T21:21:00+09:00",
   "stages": [
     {
       "id": "researcher",
-      "state": "running",
-      "message": "교통편·요금·예약·현지 이동 최신 정보 조사 중",
+      "state": "done",
+      "message": "교통편 8종·현지 이동·뷰 포인트 조사 완료",
       "started": "21:10",
-      "outputs": []
+      "outputs": [
+        "research/도쿄-가와구치코.md"
+      ],
+      "finished": "21:21"
     },
     {
       "id": "writer",
-      "state": "idle",
-      "message": "대기",
-      "outputs": []
+      "state": "running",
+      "message": "정보성 초안 작성 중 (제휴 링크 자리 포함)",
+      "outputs": [],
+      "started": "21:21"
     },
     {
       "id": "image-maker",
@@ -43,6 +47,16 @@ window.PIPELINE_STATUS = {
       "time": "21:10",
       "agent": "researcher",
       "text": "도쿄→가와구치코 리서치 시작"
+    },
+    {
+      "time": "21:21",
+      "agent": "researcher",
+      "text": "리서치 완료: 2026-10 고속버스 예약 사이트 분리 등 최신 변경 확인"
+    },
+    {
+      "time": "21:21",
+      "agent": "writer",
+      "text": "초안 작성 시작"
     }
   ],
   "tts": {
