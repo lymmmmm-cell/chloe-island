@@ -630,7 +630,7 @@ function openAsk(id){
     <div class="cel-topic">${c.label} · ${esc(d.topic||"주제 없음")}</div>
     <textarea id="askText" rows="4" placeholder="예) 초안 도입부를 더 짧고 친근하게 바꿔 줘"></textarea>
     <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-send" type="button">복사하고 Claude 열기</button></div>
-    <div class="cel-note" id="askNote">Claude 앱이 열리면 이 프로젝트 대화창에 붙여넣어 주세요. 참고할 사진은 그 대화창의 + 버튼으로 같이 올리면 돼요 📷</div></div>`;
+    <div class="cel-note" id="askNote">Claude 앱이 열리면 이 프로젝트 대화창에 붙여넣기만 하면 돼요.</div></div>`;
   document.body.appendChild(m);
   const ta=m.querySelector("#askText"); setTimeout(()=>ta.focus(),50);
   const close=()=>m.remove();
