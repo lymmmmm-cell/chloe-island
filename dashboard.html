@@ -77,11 +77,11 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 .state{font-size:13px;padding:2px 12px;border-radius:999px;color:#fff;background:var(--idle)}
 .msg{font-size:13px}
 .q{font-size:13px;background:color-mix(in srgb,var(--block) 18%,transparent);border:2px dashed var(--block);padding:6px 8px;border-radius:12px;width:100%}
-.outs{margin:0;padding:0;list-style:none;font-size:11.5px;color:var(--sub);word-break:break-all;width:100%;text-align:left}
+.outs{margin:0;padding:0;list-style:none;font-size:11.5px;color:var(--sub);word-break:keep-all;overflow-wrap:anywhere;width:100%;text-align:left}
 .outs li{padding-left:16px;position:relative}
 .outs li::before{content:"🍃";position:absolute;left:0;font-size:10px;top:2px}
 .outs a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1.5px solid #7FB77E}
-.outs a::after{content:" 열기 ↗";font-size:10.5px;font-weight:700;color:#fff;background:#5E9A5E;border-radius:8px;padding:1px 6px;margin-left:4px}
+.outs a::after{content:" 열기 ↗";font-size:10.5px;font-weight:700;color:#fff;background:#5E9A5E;border-radius:8px;padding:1px 6px;margin-left:4px;display:inline-block;white-space:nowrap}
 .outs a:hover{color:#5E9A5E}
 .time{font-size:12px;color:var(--sub);margin-top:auto}
 
