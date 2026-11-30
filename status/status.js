@@ -4,7 +4,7 @@ window.PIPELINE_STATUS = {
   "demo": false,
   "topic": "도쿄에서 가와구치코 가는 법 (후지산 뷰, 정보성)",
   "keyword": "도쿄-가와구치코",
-  "updated": "2026-11-30T21:25:00+09:00",
+  "updated": "2026-11-30T21:29:00+09:00",
   "stages": [
     {
       "id": "researcher",
@@ -28,16 +28,23 @@ window.PIPELINE_STATUS = {
     },
     {
       "id": "image-maker",
-      "state": "running",
-      "message": "정보 카드 4장 제작 중",
-      "outputs": [],
-      "started": "21:25"
+      "state": "done",
+      "message": "정보 카드 4장 완성 (사진 자리 6개는 블로거용으로 유지)",
+      "outputs": [
+        "assets/도쿄-가와구치코/01-transport-compare.png",
+        "assets/도쿄-가와구치코/02-route-map.png",
+        "assets/도쿄-가와구치코/03-local-viewpoints.png",
+        "assets/도쿄-가와구치코/04-booking-checklist.png"
+      ],
+      "started": "21:25",
+      "finished": "21:29"
     },
     {
       "id": "assembler",
-      "state": "idle",
-      "message": "대기",
-      "outputs": []
+      "state": "running",
+      "message": "발행본·붙여넣기용 HTML 조립 중",
+      "outputs": [],
+      "started": "21:29"
     },
     {
       "id": "shorts-maker",
@@ -71,6 +78,16 @@ window.PIPELINE_STATUS = {
       "time": "21:25",
       "agent": "image-maker",
       "text": "정보 카드 작업 시작"
+    },
+    {
+      "time": "21:29",
+      "agent": "image-maker",
+      "text": "정보 카드 4장 저장, 마커 4개 치환"
+    },
+    {
+      "time": "21:29",
+      "agent": "assembler",
+      "text": "발행본 조립 시작"
     }
   ],
   "tts": {
