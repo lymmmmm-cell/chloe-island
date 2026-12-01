@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "나카가와 세이류 온천 후기",
  "keyword": "후쿠오카-세이류온천",
- "updated": "2026-12-01T13:21:45+09:00",
+ "updated": "2026-12-01T13:27:13+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -40,10 +40,15 @@
   },
   {
    "id": "assembler",
-   "state": "running",
-   "message": "발행본 MD·HTML 조립 중",
-   "outputs": [],
-   "started": "13:21"
+   "state": "done",
+   "message": "발행본 완성: 본문 2,536자, 사진 18장+카드 3장, 제휴링크 3개, 메모 9곳 채우기 남음",
+   "outputs": [
+    "publish/후쿠오카-세이류온천.md",
+    "publish/후쿠오카-세이류온천.html",
+    "publish/후쿠오카-세이류온천-할일.md"
+   ],
+   "started": "13:21",
+   "finished": "13:27"
   },
   {
    "id": "shorts-maker",
@@ -98,6 +103,11 @@
    "time": "13:21",
    "agent": "assembler",
    "text": "발행본 MD·HTML 조립 중"
+  },
+  {
+   "time": "13:27",
+   "agent": "assembler",
+   "text": "발행본 완성: 본문 2,536자, 사진 18장+카드 3장, 제휴링크 3개, 메모 9곳 채우기 남음"
   }
  ],
  "tts": {
