@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "나카가와 세이류 온천 후기",
  "keyword": "후쿠오카-세이류온천",
- "updated": "2026-12-01T13:11:58+09:00",
+ "updated": "2026-12-01T13:12:02+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -18,9 +18,10 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "경험형 초안 쓰는 중",
+   "outputs": [],
+   "started": "13:12"
   },
   {
    "id": "image-maker",
@@ -62,6 +63,11 @@
    "time": "13:11",
    "agent": "researcher",
    "text": "리서치 완료: 셔틀은 지금 오하시역 출발, 요금 2022 대비 +200엔"
+  },
+  {
+   "time": "13:12",
+   "agent": "writer",
+   "text": "경험형 초안 쓰는 중"
   }
  ],
  "tts": {
