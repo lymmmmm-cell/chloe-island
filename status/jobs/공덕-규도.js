@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "규도 마포공덕 본점 (공덕 규카츠)",
  "keyword": "공덕-규도",
- "updated": "2026-12-01T16:42:07+09:00",
+ "updated": "2026-12-01T16:45:23+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -50,10 +50,15 @@
   },
   {
    "id": "shorts-maker",
-   "state": "running",
-   "message": "영상 17개 변환·회전 확인 완료, TTS 8문장 합성, 자막·컷 합성 중",
-   "outputs": [],
-   "started": "16:42"
+   "state": "done",
+   "message": "쇼츠 완성: final-shorts 22.7초, final-clip 24.2초, 영상 14개 사용, 컷 37개",
+   "outputs": [
+    "shorts/공덕-규도/final-shorts.mp4",
+    "shorts/공덕-규도/final-clip.mp4",
+    "shorts/공덕-규도/caption.md"
+   ],
+   "started": "16:42",
+   "finished": "16:45"
   }
  ],
  "log": [
@@ -106,6 +111,11 @@
    "time": "16:42",
    "agent": "shorts-maker",
    "text": "영상 17개 변환·회전 확인 완료, TTS 8문장 합성, 자막·컷 합성 중"
+  },
+  {
+   "time": "16:45",
+   "agent": "shorts-maker",
+   "text": "쇼츠 완성: final-shorts 22.7초, final-clip 24.2초, 영상 14개 사용, 컷 37개"
   }
  ],
  "tts": {
