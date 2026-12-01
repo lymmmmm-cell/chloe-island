@@ -679,7 +679,7 @@ function wireSend(m, getText){
   go.onclick=async()=>{
     const text=getText(); if(!text) return;
     let key=sendKey();
-    if(!key){ key=keyIn.value.trim();
+    if(!key){ key=keyIn.value.trim(); const km=key.match(/key=([A-Za-z0-9_-]{16,64})/); if(km) key=km[1];
       if(!KEY_RE.test(key)){ keyIn.classList.add("show"); keyIn.focus(); note.textContent="처음 한 번만 보내기 코드를 넣어 주세요."; return; }
       try{localStorage.setItem("inboxKey",key);}catch(e){} }
     go.disabled=true; note.textContent="보내는 중…";
@@ -708,7 +708,7 @@ function openAsk(id){
     <div class="cel-topic">${c.label} · ${esc(d.topic||"주제 없음")}</div>
     <textarea id="askText" rows="4" placeholder="예) 초안 도입부를 더 짧고 친근하게 바꿔 줘"></textarea>
     <input id="askPhoto" type="text" placeholder="사진 폴더 (선택) 예) 규도" autocomplete="off">
-    <input class="fld ask-key" id="askKey" type="text" placeholder="처음 한 번만: 보내기 코드 붙여넣기" autocomplete="off">
+    <input class="fld ask-key" id="askKey" type="text" placeholder="처음 한 번만: 보내기 코드(또는 등록 링크) 붙여넣기" autocomplete="off">
     <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-copy" type="button">복사만</button><button class="cel-btn jua ask-go" type="button">🚀 바로 보내기</button></div>
     <div class="cel-note" id="askNote">사진은 휴대폰 파일 앱 → iCloud Drive → 블로그사진 안의 폴더에 넣고, 그 폴더 이름만 적어 주세요. 사진이 없으면 비워 두면 돼요. 🚀 바로 보내기를 누르면 Mac이 바로 작업을 시작해요.</div></div>`;
   document.body.appendChild(m);
@@ -813,7 +813,7 @@ function composeBox(title, sub, fields, build){
     ${fields.map(f=>f.area?`<textarea id="${f.id}" rows="3" placeholder="${esc(f.ph)}">${esc(f.val||"")}</textarea>`
       :f.check?`<label class="chk"><input type="checkbox" id="${f.id}" ${f.val?"checked":""}> ${esc(f.ph)}</label>`
       :`<input id="${f.id}" class="fld" type="text" placeholder="${esc(f.ph)}" value="${esc(f.val||"")}" autocomplete="off">`).join("")}
-    <input class="fld ask-key" id="askKey" type="text" placeholder="처음 한 번만: 보내기 코드 붙여넣기" autocomplete="off">
+    <input class="fld ask-key" id="askKey" type="text" placeholder="처음 한 번만: 보내기 코드(또는 등록 링크) 붙여넣기" autocomplete="off">
     <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-copy" type="button">복사만</button><button class="cel-btn jua ask-go" type="button">🚀 바로 보내기</button></div>
     <div class="cel-note" id="askNote">🚀 바로 보내기를 누르면 Mac이 바로 작업을 시작해요.</div></div>`;
   document.body.appendChild(m);
