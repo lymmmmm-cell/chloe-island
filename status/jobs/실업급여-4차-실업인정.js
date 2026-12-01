@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "실업급여 4차 실업인정 받는 법 (직접 준비한 경험 정리)",
  "keyword": "실업급여-4차-실업인정",
- "updated": "2026-12-01T21:34:58+09:00",
+ "updated": "2026-12-01T21:35:03+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -18,9 +18,10 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "경험 정리형 초안 쓰는 중 (경험 자리는 표시로 남김)",
+   "outputs": [],
+   "started": "21:35"
   },
   {
    "id": "image-maker",
@@ -56,6 +57,11 @@
    "time": "21:34",
    "agent": "researcher",
    "text": "4차 출석·인정 활동·주의점 조사 완료 (4차 필요 횟수는 출처마다 달라 안내문 기준으로)"
+  },
+  {
+   "time": "21:35",
+   "agent": "writer",
+   "text": "경험 정리형 초안 쓰는 중 (경험 자리는 표시로 남김)"
   }
  ],
  "tts": {
