@@ -195,6 +195,8 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 .ask-row .cel-btn{padding:8px 16px}
 .ask-cancel{background:#B9AE9C}
 .ask-copy{background:#8FA7C4}
+.arch-btn{margin-left:auto;background:#fff;border:2px solid var(--card-line);border-radius:12px;padding:3px 10px;font-size:14px;color:var(--ink);cursor:pointer}
+.arch-list{text-align:left;font-size:13px;line-height:1.6;margin:0 0 10px;color:#6b5f4f}
 .ask-go{background:#E07A4F}
 .ask-key{display:none}.ask-key.show{display:block}
 #askPhoto{width:100%;box-sizing:border-box;border:2px solid var(--card-line);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;color:#333;margin:-2px 0 10px}
@@ -239,7 +241,7 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
   <div class="err-load" id="errload">상태 파일(status/status.js)을 못 찾았어요. dashboard.html 옆에 status 폴더가 있는지 확인해 주세요.</div>
 
   <section class="overall">
-    <div class="overall-top"><span class="jua" id="overallText" style="font-size:18px">0 / 5 단계 완료</span><span id="overallNow"></span></div>
+    <div class="overall-top"><span class="jua" id="overallText" style="font-size:18px">0 / 5 단계 완료</span><span id="overallNow"></span><button id="archBtn" class="arch-btn jua" type="button" hidden>🗂 다 썼어요 · 정리</button></div>
     <div class="bar"><i id="overallBar" style="width:0"></i></div>
   </section>
 
@@ -787,6 +789,7 @@ function renderAll(jobs){
       <span class="job-s">${n}/${ORDER.length} · ${esc(tag)}</span></button>`;
   }).join("");
   render(focus, office, labels);
+  const ab=document.getElementById("archBtn"); ab.hidden=!(jobDone(focus)&&!focus.demo&&focus.keyword); ab.dataset.k=focus.keyword||"";
   jobs.forEach(j=>{ if(j!==focus) maybeCelebrate(j, Object.fromEntries((j.stages||[]).map(s=>[s.id,s])), ORDER.filter(id=>["done","skipped"].includes(((j.stages||[]).find(s=>s.id===id)||{}).state)).length); });
 }
 /* ---------- 글감 보관함 ---------- */
@@ -820,6 +823,18 @@ function composeBox(title, sub, fields, build){
   wireSend(m,()=>build(v));
 
 }
+/* 다 쓴 글 정리: 파일을 Mac의 _보관함 폴더로 옮기고 상황판에서 뺀다 (지우지는 않음) */
+function archiveJob(){
+  const d=CURRENT; if(!d||!d.keyword) return;
+  composeBox("🗂 다 쓴 글 정리", esc(d.topic||d.keyword), [], ()=>`[정리] 키워드: ${d.keyword} / 주제: ${d.topic||""}`);
+  const box=document.querySelector("#askBox .ask-box");
+  const info=document.createElement("div"); info.className="arch-list";
+  info.innerHTML="자료·초안·이미지·발행본·쇼츠 파일을 Mac의 <b>_보관함</b> 폴더로 옮기고, 상황판에서 이 글을 뺄게요.<br>바로 지우지는 않아요. 완전히 지우려면 Mac에서 _보관함 폴더 안의 것을 휴지통에 넣으면 돼요.";
+  box.insertBefore(info, box.querySelector(".ask-key"));
+  box.querySelector(".ask-go").textContent="🗂 정리하기";
+  box.querySelector("#askNote").textContent="정리하기를 누르면 Mac이 바로 옮기고, 끝나면 알림이 와요.";
+}
+document.addEventListener("click",e=>{ if(e.target.closest("#archBtn")) archiveJob(); });
 function ideaAdd(){
   composeBox("📝 글감 추가","생각난 글감을 적어 두면 목록에 들어가요",[
     {id:"iT",ph:"업체명·여행지 (예: 성수 신상 카페 3곳)"},{id:"iM",ph:"메모 (선택): 방문일, 협찬 여부, 꼭 넣을 내용",area:1},
