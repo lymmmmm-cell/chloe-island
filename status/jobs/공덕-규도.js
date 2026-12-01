@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "규도 마포공덕 본점 (공덕 규카츠)",
  "keyword": "공덕-규도",
- "updated": "2026-11-30T17:50:00+09:00",
+ "updated": "2026-12-01T13:58:13+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -50,9 +50,10 @@
   },
   {
    "id": "shorts-maker",
-   "state": "skipped",
-   "message": "이번엔 쇼츠 요청 없음",
-   "outputs": []
+   "state": "running",
+   "message": "쇼츠 영상 소재 확인 중",
+   "outputs": [],
+   "started": "13:58"
   }
  ],
  "log": [
@@ -90,11 +91,16 @@
    "time": "17:50",
    "agent": "assembler",
    "text": "발행본·할 일 목록·HTML 저장 (고지는 본문 문장으로)"
+  },
+  {
+   "time": "13:58",
+   "agent": "shorts-maker",
+   "text": "쇼츠 영상 소재 확인 중"
   }
  ],
  "tts": {
-  "month": "2026-11",
-  "used": 1848,
+  "month": "2026-12",
+  "used": 0,
   "limit": 1000000,
   "voice": "Chirp3-HD Leda"
  }
