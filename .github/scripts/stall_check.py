@@ -1,5 +1,5 @@
 """상황판 멈춤 감지: 작업 중인 단계가 30분 넘게 소식이 없으면 ntfy로 한 번 알린다.
-GitHub Actions가 15분마다 실행한다. 채널 이름은 저장소 Secret NTFY_TOPIC."""
+GitHub Actions가 15분마다 예약하지만 실제로는 보통 1시간 안팎 간격으로 돈다. 채널 이름은 저장소 Secret NTFY_TOPIC."""
 import os, glob, json, datetime, urllib.request
 
 topic = os.environ.get("NTFY_TOPIC", "").strip()
@@ -15,7 +15,7 @@ for f in glob.glob("status/jobs/*.js"):
         continue
     mins = (now - up).total_seconds() / 60
     run = [x for x in d.get("stages", []) if x.get("state") == "running"]
-    if run and 30 <= mins < 45:
+    if run and 30 <= mins < 90:  # GitHub 예약 실행은 보통 1시간 간격이라 넉넉하게
         alerts.append("%s · %s %d분째 소식 없음" % (d.get("topic", ""), NICK.get(run[0]["id"], run[0]["id"]), mins))
 print(alerts or "멈춘 작업 없음")
 if alerts and topic:
