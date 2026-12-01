@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "나카가와 세이류 온천 후기",
  "keyword": "후쿠오카-세이류온천",
- "updated": "2026-12-01T13:18:50+09:00",
+ "updated": "2026-12-01T13:18:54+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -28,9 +28,10 @@
   },
   {
    "id": "image-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "정보 카드 3장 만드는 중",
+   "outputs": [],
+   "started": "13:18"
   },
   {
    "id": "assembler",
@@ -76,6 +77,11 @@
    "time": "13:18",
    "agent": "writer",
    "text": "초안 완료, 본문 약 2,530자, 사진 18장·정보 카드 3개, 제휴링크 3개"
+  },
+  {
+   "time": "13:18",
+   "agent": "image-maker",
+   "text": "정보 카드 3장 만드는 중"
   }
  ],
  "tts": {
