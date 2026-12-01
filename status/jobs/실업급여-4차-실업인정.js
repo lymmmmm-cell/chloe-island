@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "실업급여 4차 실업인정 받는 법 (직접 준비한 경험 정리)",
  "keyword": "실업급여-4차-실업인정",
- "updated": "2026-12-01T21:38:02+09:00",
+ "updated": "2026-12-01T21:40:31+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -28,10 +28,16 @@
   },
   {
    "id": "image-maker",
-   "state": "running",
-   "message": "정보 카드 4장 만드는 중",
-   "outputs": [],
-   "started": "21:38"
+   "state": "done",
+   "message": "정보 카드 4장 완성 (사진 자리 2개는 블로거용으로 남김)",
+   "outputs": [
+    "assets/실업급여-4차-실업인정/01-checklist-summary.png",
+    "assets/실업급여-4차-실업인정/02-round-table.png",
+    "assets/실업급여-4차-실업인정/03-activity-scope.png",
+    "assets/실업급여-4차-실업인정/04-prep-checklist.png"
+   ],
+   "started": "21:38",
+   "finished": "21:40"
   },
   {
    "id": "assembler",
@@ -76,6 +82,11 @@
    "time": "21:38",
    "agent": "image-maker",
    "text": "정보 카드 4장 만드는 중"
+  },
+  {
+   "time": "21:40",
+   "agent": "image-maker",
+   "text": "정보 카드 4장 완성 (사진 자리 2개는 블로거용으로 남김)"
   }
  ],
  "tts": {
