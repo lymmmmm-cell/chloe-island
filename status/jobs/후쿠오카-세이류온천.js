@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "나카가와 세이류 온천 후기",
  "keyword": "후쿠오카-세이류온천",
- "updated": "2026-12-01T13:18:54+09:00",
+ "updated": "2026-12-01T13:21:40+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -28,10 +28,15 @@
   },
   {
    "id": "image-maker",
-   "state": "running",
-   "message": "정보 카드 3장 만드는 중",
-   "outputs": [],
-   "started": "13:18"
+   "state": "done",
+   "message": "정보 카드 3장 완료 (가는 법, 셔틀 시간표, 요금 비교)",
+   "outputs": [
+    "assets/후쿠오카-세이류온천/01-route-summary.png",
+    "assets/후쿠오카-세이류온천/02-shuttle-timetable.png",
+    "assets/후쿠오카-세이류온천/03-price-compare.png"
+   ],
+   "started": "13:18",
+   "finished": "13:21"
   },
   {
    "id": "assembler",
@@ -82,6 +87,11 @@
    "time": "13:18",
    "agent": "image-maker",
    "text": "정보 카드 3장 만드는 중"
+  },
+  {
+   "time": "13:21",
+   "agent": "image-maker",
+   "text": "정보 카드 3장 완료 (가는 법, 셔틀 시간표, 요금 비교)"
   }
  ],
  "tts": {
