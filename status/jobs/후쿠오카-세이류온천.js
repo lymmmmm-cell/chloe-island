@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "나카가와 세이류 온천 후기",
  "keyword": "후쿠오카-세이류온천",
- "updated": "2026-12-01T13:27:13+09:00",
+ "updated": "2026-12-01T08:56:00+00:00",
  "stages": [
   {
    "id": "researcher",
@@ -41,14 +41,15 @@
   {
    "id": "assembler",
    "state": "done",
-   "message": "발행본 완성: 본문 2,536자, 사진 18장+카드 3장, 제휴링크 3개, 메모 9곳 채우기 남음",
+   "message": "발행본·붙여넣기 HTML·업로드용 사진 폴더(21장) 완성",
    "outputs": [
     "publish/후쿠오카-세이류온천.md",
     "publish/후쿠오카-세이류온천.html",
-    "publish/후쿠오카-세이류온천-할일.md"
+    "publish/후쿠오카-세이류온천-할일.md",
+    "publish/후쿠오카-세이류온천-사진"
    ],
    "started": "13:21",
-   "finished": "13:27"
+   "finished": "08:56"
   },
   {
    "id": "shorts-maker",
@@ -108,11 +109,16 @@
    "time": "13:27",
    "agent": "assembler",
    "text": "발행본 완성: 본문 2,536자, 사진 18장+카드 3장, 제휴링크 3개, 메모 9곳 채우기 남음"
+  },
+  {
+   "time": "08:56",
+   "agent": "assembler",
+   "text": "업로드용 사진 폴더 만듦: 번호 순서대로 21장"
   }
  ],
  "tts": {
   "month": "2026-12",
-  "used": 0,
+  "used": 180,
   "limit": 1000000,
   "voice": "Chirp3-HD Leda"
  }
