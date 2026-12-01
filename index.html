@@ -191,8 +191,12 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 .ask:hover{background:#D7EED0}
 #askBox{position:fixed;inset:0;background:rgba(40,60,40,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
 .ask-box textarea{width:100%;box-sizing:border-box;border:2px solid var(--card-line);border-radius:14px;padding:10px;font:inherit;font-size:15px;background:#fff;color:#333;resize:vertical;margin-bottom:10px}
-.ask-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ask-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.ask-row .cel-btn{padding:8px 16px}
 .ask-cancel{background:#B9AE9C}
+.ask-copy{background:#8FA7C4}
+.ask-go{background:#E07A4F}
+.ask-key{display:none}.ask-key.show{display:block}
 #askPhoto{width:100%;box-sizing:border-box;border:2px solid var(--card-line);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;background:#fff;color:#333;margin:-2px 0 10px}
 
 .jobs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 14px;scrollbar-width:thin}
@@ -648,7 +652,49 @@ function maybeCelebrate(d, byId, done){
   const t0=document.title; let n=0; const iv=setInterval(()=>{document.title=(n++%2)?t0:"🎉 완성! "+t0; if(n>20||!document.getElementById("celebrate")){clearInterval(iv);document.title=t0;}},1000);
 }
 
-/* 캐릭터를 누르면 지시문을 써서 Claude 앱으로 보낸다 (복사 후 앱 열기) */
+/* ---------- 지시 보내기 ----------
+   🚀 바로 보내기: Chloe님만 아는 보내기 코드(ntfy 채널)로 지시를 보내면
+   Mac의 tools/inbox_runner.py 가 받아서 Claude를 바로 실행한다.
+   코드는 이 브라우저에만 저장된다(localStorage). 링크 끝 #key=코드 로 열어도 저장된다. */
+const KEY_RE=/^[A-Za-z0-9_-]{16,64}$/;
+function sendKey(){ try{ return localStorage.getItem("inboxKey")||""; }catch(e){ return ""; } }
+(function(){ const h=location.hash.match(/key=([A-Za-z0-9_-]{16,64})/);
+  if(h){ try{localStorage.setItem("inboxKey",h[1]);}catch(e){} history.replaceState(null,"",location.pathname+location.search); } })();
+async function copyText(text){
+  let ok=false; try{await navigator.clipboard.writeText(text);ok=true;}catch(e){}
+  if(!ok){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{ok=document.execCommand("copy");}catch(e){}t.remove();}
+  return ok;
+}
+function wireSend(m, getText){
+  const note=m.querySelector("#askNote"), keyIn=m.querySelector("#askKey"), go=m.querySelector(".ask-go");
+  if(!sendKey()) keyIn.classList.add("show");
+  m.querySelector(".ask-copy").onclick=async()=>{
+    const text=getText(); if(!text) return;
+    const ok=await copyText(text);
+    note.textContent = ok ? "복사했어요! Claude 대화창에 붙여넣어 주세요." : "복사가 안 됐어요. 직접 복사해 주세요: "+text;
+    window.open("https://claude.ai/","_blank");
+  };
+  go.onclick=async()=>{
+    const text=getText(); if(!text) return;
+    let key=sendKey();
+    if(!key){ key=keyIn.value.trim();
+      if(!KEY_RE.test(key)){ keyIn.classList.add("show"); keyIn.focus(); note.textContent="처음 한 번만 보내기 코드를 넣어 주세요."; return; }
+      try{localStorage.setItem("inboxKey",key);}catch(e){} }
+    go.disabled=true; note.textContent="보내는 중…";
+    try{
+      const r=await fetch("https://ntfy.sh/"+key,{method:"POST",body:text});
+      if(!r.ok) throw new Error(r.status);
+      note.textContent="보냈어요! Mac이 받으면 '작업 시작' 알림이 와요. Mac이 잠자기 중이면 깨어날 때 시작해요.";
+      go.textContent="✅ 보냄";
+      setTimeout(()=>{ if(document.body.contains(m)) m.remove(); },2500);
+    }catch(e){
+      go.disabled=false;
+      note.textContent="보내기가 안 됐어요(인터넷 확인). 복사만 버튼으로 붙여넣어도 돼요.";
+    }
+  };
+}
+
+/* 캐릭터를 누르면 지시문을 써서 Mac으로 바로 보낸다 (예비: 복사 후 앱 열기) */
 function openAsk(id){
   const c=AGENTS[id]; if(!c) return;
   const d=CURRENT||{};
@@ -660,23 +706,19 @@ function openAsk(id){
     <div class="cel-topic">${c.label} · ${esc(d.topic||"주제 없음")}</div>
     <textarea id="askText" rows="4" placeholder="예) 초안 도입부를 더 짧고 친근하게 바꿔 줘"></textarea>
     <input id="askPhoto" type="text" placeholder="사진 폴더 (선택) 예) 규도" autocomplete="off">
-    <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-send" type="button">복사하고 Claude 열기</button></div>
-    <div class="cel-note" id="askNote">사진은 휴대폰 파일 앱 → iCloud Drive → 블로그사진 안의 폴더에 넣고, 그 폴더 이름만 적어 주세요. 사진이 없으면 비워 두면 돼요. Claude 앱이 열리면 이 프로젝트 대화창에 붙여넣기만 하면 돼요.</div></div>`;
+    <input class="fld ask-key" id="askKey" type="text" placeholder="처음 한 번만: 보내기 코드 붙여넣기" autocomplete="off">
+    <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-copy" type="button">복사만</button><button class="cel-btn jua ask-go" type="button">🚀 바로 보내기</button></div>
+    <div class="cel-note" id="askNote">사진은 휴대폰 파일 앱 → iCloud Drive → 블로그사진 안의 폴더에 넣고, 그 폴더 이름만 적어 주세요. 사진이 없으면 비워 두면 돼요. 🚀 바로 보내기를 누르면 Mac이 바로 작업을 시작해요.</div></div>`;
   document.body.appendChild(m);
   const ta=m.querySelector("#askText"); setTimeout(()=>ta.focus(),50);
   const close=()=>m.remove();
   m.querySelector(".ask-cancel").onclick=close;
   m.onclick=e=>{ if(e.target===m) close(); };
-  m.querySelector(".ask-send").onclick=async()=>{
-    const body=ta.value.trim(); if(!body){ ta.focus(); return; }
+  wireSend(m,()=>{
+    const body=ta.value.trim(); if(!body){ ta.focus(); return ""; }
     const ph=m.querySelector("#askPhoto").value.trim().replace(/^블로그사진\//,"");
-    const text=`[${c.nick}(${id})에게] ${d.topic?"주제: "+d.topic+" / ":""}${body}${ph?` / 사진: 블로그사진/${ph}`:""}`;
-    let ok=false;
-    try{ await navigator.clipboard.writeText(text); ok=true; }catch(e){}
-    if(!ok){ const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t); t.select(); try{ok=document.execCommand("copy");}catch(e){} t.remove(); }
-    document.getElementById("askNote").textContent = ok ? "복사했어요! Claude 대화창에 붙여넣어 주세요." : "복사가 안 됐어요. 위 글을 길게 눌러 직접 복사해 주세요.";
-    window.open("https://claude.ai/","_blank");
-  };
+    return `[${c.nick}(${id})에게] ${d.topic?"주제: "+d.topic+" / ":""}${body}${ph?` / 사진: 블로그사진/${ph}`:""}`;
+  });
 }
 document.addEventListener("click",e=>{
   if(e.target.closest("a")) return;
@@ -768,19 +810,15 @@ function composeBox(title, sub, fields, build){
     ${fields.map(f=>f.area?`<textarea id="${f.id}" rows="3" placeholder="${esc(f.ph)}">${esc(f.val||"")}</textarea>`
       :f.check?`<label class="chk"><input type="checkbox" id="${f.id}" ${f.val?"checked":""}> ${esc(f.ph)}</label>`
       :`<input id="${f.id}" class="fld" type="text" placeholder="${esc(f.ph)}" value="${esc(f.val||"")}" autocomplete="off">`).join("")}
-    <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-send" type="button">복사하고 Claude 열기</button></div>
-    <div class="cel-note" id="askNote">Claude 앱이 열리면 이 프로젝트 대화창에 붙여넣기만 하면 돼요.</div></div>`;
+    <input class="fld ask-key" id="askKey" type="text" placeholder="처음 한 번만: 보내기 코드 붙여넣기" autocomplete="off">
+    <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-copy" type="button">복사만</button><button class="cel-btn jua ask-go" type="button">🚀 바로 보내기</button></div>
+    <div class="cel-note" id="askNote">🚀 바로 보내기를 누르면 Mac이 바로 작업을 시작해요.</div></div>`;
   document.body.appendChild(m);
   const close=()=>m.remove(); m.querySelector(".ask-cancel").onclick=close; m.onclick=e=>{if(e.target===m) close();};
   const v=id=>{const el=m.querySelector("#"+id); return el.type==="checkbox"?el.checked:el.value.trim();};
   setTimeout(()=>{const f=m.querySelector("input.fld,textarea"); if(f) f.focus();},50);
-  m.querySelector(".ask-send").onclick=async()=>{
-    const text=build(v); if(!text) return;
-    let ok=false; try{await navigator.clipboard.writeText(text);ok=true;}catch(e){}
-    if(!ok){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{ok=document.execCommand("copy");}catch(e){}t.remove();}
-    document.getElementById("askNote").textContent = ok ? "복사했어요! Claude 대화창에 붙여넣어 주세요." : "복사가 안 됐어요. 직접 복사해 주세요: "+text;
-    window.open("https://claude.ai/","_blank");
-  };
+  wireSend(m,()=>build(v));
+
 }
 function ideaAdd(){
   composeBox("📝 글감 추가","생각난 글감을 적어 두면 목록에 들어가요",[
