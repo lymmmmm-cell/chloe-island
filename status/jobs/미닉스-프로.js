@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "미닉스 프로 2년 사용 후기 (쿠팡 파트너스)",
  "keyword": "미닉스-프로",
- "updated": "2026-12-02T20:33:16+09:00",
+ "updated": "2026-12-02T20:34:39+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -37,10 +37,15 @@
   },
   {
    "id": "assembler",
-   "state": "running",
-   "message": "발행본 조립 중",
-   "outputs": [],
-   "started": "20:33"
+   "state": "done",
+   "message": "발행본 완성: 라벨 모델명 확인·쿠팡 링크 3개·사진 6장 넣어주세요",
+   "outputs": [
+    "publish/미닉스-프로.md",
+    "publish/미닉스-프로.html",
+    "publish/미닉스-프로-할일.md"
+   ],
+   "started": "20:33",
+   "finished": "20:34"
   },
   {
    "id": "shorts-maker",
@@ -95,6 +100,11 @@
    "time": "20:33",
    "agent": "assembler",
    "text": "발행본 조립 중"
+  },
+  {
+   "time": "20:34",
+   "agent": "assembler",
+   "text": "본문 순수 약 1,860자(기준 2,000자에 약 140자 부족) → 구매 시기·가격·사용 빈도 2~3문장 넣으면 채워짐. '미닉스 미니건조기' 10회로 반복 기준 경계. 지어낸 '파워 J' 문장은 발행본에서 뺌."
   }
  ],
  "tts": {
