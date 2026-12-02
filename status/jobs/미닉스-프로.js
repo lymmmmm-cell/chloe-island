@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "미닉스 프로 2년 사용 후기 (쿠팡 파트너스)",
  "keyword": "미닉스-프로",
- "updated": "2026-12-02T20:33:11+09:00",
+ "updated": "2026-12-02T20:33:16+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -37,9 +37,10 @@
   },
   {
    "id": "assembler",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "발행본 조립 중",
+   "outputs": [],
+   "started": "20:33"
   },
   {
    "id": "shorts-maker",
@@ -89,6 +90,11 @@
    "time": "20:33",
    "agent": "image-maker",
    "text": "정보 카드 3장 완료, 사진 자리 6개는 블로거 사진"
+  },
+  {
+   "time": "20:33",
+   "agent": "assembler",
+   "text": "발행본 조립 중"
   }
  ],
  "tts": {
