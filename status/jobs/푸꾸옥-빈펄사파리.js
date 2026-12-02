@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "푸꾸옥 가족여행 빈펄 사파리 VIP (할머니 팔순, 숙소 세일링클럽)",
  "keyword": "푸꾸옥-빈펄사파리",
- "updated": "2026-12-02T15:26:56+09:00",
+ "updated": "2026-12-02T15:27:00+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -40,9 +40,10 @@
   },
   {
    "id": "assembler",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "발행본·HTML 조립 중",
+   "outputs": [],
+   "started": "15:27"
   },
   {
    "id": "shorts-maker",
@@ -92,6 +93,11 @@
    "time": "15:26",
    "agent": "image-maker",
    "text": "정보 카드 4장 완성 (비교표 2장 분할)"
+  },
+  {
+   "time": "15:27",
+   "agent": "assembler",
+   "text": "발행본·HTML 조립 중"
   }
  ],
  "tts": {
