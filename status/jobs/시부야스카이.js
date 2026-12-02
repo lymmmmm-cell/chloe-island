@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "시부야스카이 가는 법·입장권 가격·방문 후기 (12월 후지산 뷰)",
  "keyword": "시부야스카이",
- "updated": "2026-12-02T12:54:32+09:00",
+ "updated": "2026-12-02T12:54:36+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -32,9 +32,10 @@
   },
   {
    "id": "shorts-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "skipped",
+   "message": "이번엔 쇼츠 요청 없음",
+   "outputs": [],
+   "finished": "12:54"
   }
  ],
  "log": [
@@ -47,6 +48,11 @@
    "time": "12:54",
    "agent": "researcher",
    "text": "판단: 지시 주제란은 기존 '도쿄-가와구치코'였지만 내용이 시부야스카이 글이라 새 글(시부야스카이)로 시작. 사진은 '블로그 사진/시부야스카이' 19개(동영상 2) 복사, 쇼츠 요청 없음"
+  },
+  {
+   "time": "12:54",
+   "agent": "shorts-maker",
+   "text": "이번엔 쇼츠 요청 없음"
   }
  ],
  "tts": {
