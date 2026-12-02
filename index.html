@@ -731,6 +731,12 @@ function openAsk(id){
     return `[${c.nick}(${id})에게] ${d.topic?"주제: "+d.topic+" / ":""}${q?c.nick+"의 질문: "+q+" / 블로거 답: ":""}${body}${ph?` / 사진: 블로그사진/${ph}`:""}`;
   });
 }
+/* 결과물 링크는 열 때마다 새 주소(?v=시각)로 열어 예전 내용이 캐시로 뜨지 않게 (2026-12-02) */
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]"); if(!a||!LOCAL) return;
+  const h=a.getAttribute("href"); if(/^(https?:|#|mailto:)/.test(h)) return;
+  a.setAttribute("href", h.split("?")[0]+"?v="+Date.now());
+},true);
 document.addEventListener("click",e=>{
   if(e.target.closest("a")) return;
   const b=e.target.closest("[data-ask]"); if(b){ openAsk(b.dataset.ask); return; }
