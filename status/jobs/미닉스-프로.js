@@ -3,14 +3,17 @@
  "demo": false,
  "topic": "미닉스 프로 2년 사용 후기 (쿠팡 파트너스)",
  "keyword": "미닉스-프로",
- "updated": "2026-12-02T20:20:18+09:00",
+ "updated": "2026-12-02T20:28:16+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "running",
-   "message": "미닉스 프로 제품 확인·리서치 중",
-   "outputs": [],
-   "started": "20:20"
+   "state": "done",
+   "message": "리서치 완료: 미닉스 미니건조기 PRO(3kg) 기준",
+   "outputs": [
+    "research/미닉스-프로.md"
+   ],
+   "started": "20:20",
+   "finished": "20:28"
   },
   {
    "id": "writer",
@@ -53,6 +56,11 @@
    "time": "20:20",
    "agent": "shorts-maker",
    "text": "쇼츠 요청 없음"
+  },
+  {
+   "time": "20:28",
+   "agent": "researcher",
+   "text": "판단: '미닉스 프로'=미니건조기 PRO(MNMD-110G, 2022.05 출시)로 진행. PRO+(3.5kg, 2024.05)도 후보라 라벨 모델명 확인 필요(110G=PRO, 120G=PRO+). PRO는 단종/품절 신호라 쿠팡 링크는 후속 PRO+일 수 있음 → 할일.md에 적음."
   }
  ],
  "tts": {
