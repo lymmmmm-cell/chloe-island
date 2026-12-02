@@ -3,13 +3,14 @@
  "demo": false,
  "topic": "미닉스 프로 2년 사용 후기 (쿠팡 파트너스)",
  "keyword": "미닉스-프로",
- "updated": "2026-12-02T20:20:09+09:00",
+ "updated": "2026-12-02T20:20:14+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "미닉스 프로 제품 확인·리서치 중",
+   "outputs": [],
+   "started": "20:20"
   },
   {
    "id": "writer",
@@ -41,6 +42,11 @@
    "time": "20:20",
    "agent": "researcher",
    "text": "새 글 시작: 미닉스 프로 2년 사용 후기 (쿠팡 파트너스)"
+  },
+  {
+   "time": "20:20",
+   "agent": "researcher",
+   "text": "블로거 지시: 쿠팡 파트너스 글, 2년 사용 고장 없음. 사진 폴더 언급 없음 → 사진 자리 마커로 진행. 쇼츠 요청 없음."
   }
  ],
  "tts": {
