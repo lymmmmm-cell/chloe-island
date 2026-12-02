@@ -196,6 +196,7 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 .ask-cancel{background:#B9AE9C}
 .ask-copy{background:#8FA7C4}
 .ask-newchk{display:block;text-align:left;font-size:14px;margin:0 0 10px}
+.ask-q{text-align:left;font-size:13.5px;background:#FFF3D6;border:2px solid #F2A541;border-radius:12px;padding:8px 10px;margin:0 0 10px;color:#6b4a10}
 .arch-btn{margin-left:auto;background:#fff;border:2px solid var(--card-line);border-radius:12px;padding:3px 10px;font-size:14px;color:var(--ink);cursor:pointer}
 .arch-list{text-align:left;font-size:13px;line-height:1.6;margin:0 0 10px;color:#6b5f4f}
 .ask-go{background:#E07A4F}
@@ -701,13 +702,15 @@ function wireSend(m, getText){
 function openAsk(id){
   const c=AGENTS[id]; if(!c) return;
   const d=CURRENT||{};
+  const st=(d.stages||[]).find(x=>x.id===id)||{}; const q=st.state==="blocked"&&st.question?st.question:"";
   let m=document.getElementById("askBox"); if(m) m.remove();
   m=document.createElement("div"); m.id="askBox";
   m.innerHTML=`<div class="cel-box ask-box" role="dialog" aria-label="${c.nick}에게 지시하기">
     <div class="cel-faces">${miniFace(id)}</div>
     <div class="jua cel-title">${c.nick}에게 부탁하기</div>
     <div class="cel-topic">${c.label} · ${esc(d.topic||"주제 없음")}</div>
-    <textarea id="askText" rows="4" placeholder="예) 초안 도입부를 더 짧고 친근하게 바꿔 줘"></textarea>
+    ${q?`<div class="ask-q">❓ ${c.nick}의 질문: ${esc(q)}</div>`:""}
+    <textarea id="askText" rows="4" placeholder="${q?"답이나 궁금한 점을 적어 주세요":"예) 초안 도입부를 더 짧고 친근하게 바꿔 줘"}"></textarea>
     <input id="askPhoto" type="text" placeholder="사진 폴더 (선택) 예) 규도" autocomplete="off">
     <label class="chk ask-newchk"><input type="checkbox" id="askNew"> 🌱 새 글로 시작 (지금 글과 상관없는 새 주제)</label>
     <input class="fld ask-key" id="askKey" type="text" placeholder="처음 한 번만: 보내기 코드(또는 등록 링크) 붙여넣기" autocomplete="off">
@@ -725,7 +728,7 @@ function openAsk(id){
     const body=ta.value.trim(); if(!body){ ta.focus(); return ""; }
     const ph=m.querySelector("#askPhoto").value.trim().replace(/^블로그사진\//,"");
     if(m.querySelector("#askNew").checked) return `[새 글 시작] ${body}${ph?` / 사진: 블로그사진/${ph}`:""}`;
-    return `[${c.nick}(${id})에게] ${d.topic?"주제: "+d.topic+" / ":""}${body}${ph?` / 사진: 블로그사진/${ph}`:""}`;
+    return `[${c.nick}(${id})에게] ${d.topic?"주제: "+d.topic+" / ":""}${q?c.nick+"의 질문: "+q+" / 블로거 답: ":""}${body}${ph?` / 사진: 블로그사진/${ph}`:""}`;
   });
 }
 document.addEventListener("click",e=>{
