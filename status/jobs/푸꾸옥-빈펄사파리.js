@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "푸꾸옥 가족여행 빈펄 사파리 VIP (할머니 팔순, 숙소 세일링클럽)",
  "keyword": "푸꾸옥-빈펄사파리",
- "updated": "2026-12-02T15:27:00+09:00",
+ "updated": "2026-12-02T15:28:28+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -40,10 +40,16 @@
   },
   {
    "id": "assembler",
-   "state": "running",
-   "message": "발행본·HTML 조립 중",
-   "outputs": [],
-   "started": "15:27"
+   "state": "done",
+   "message": "발행본·HTML 완성 (2,342자, 제휴 자리 4, 사진 자리 13)",
+   "outputs": [
+    "publish/푸꾸옥-빈펄사파리.md",
+    "publish/푸꾸옥-빈펄사파리.html",
+    "publish/푸꾸옥-빈펄사파리-할일.md",
+    "publish/푸꾸옥-빈펄사파리-사진"
+   ],
+   "started": "15:27",
+   "finished": "15:28"
   },
   {
    "id": "shorts-maker",
@@ -98,6 +104,11 @@
    "time": "15:27",
    "agent": "assembler",
    "text": "발행본·HTML 조립 중"
+  },
+  {
+   "time": "15:28",
+   "agent": "assembler",
+   "text": "블로그사진/푸꾸옥 폴더 접근 불가로 사진 13자리는 마커로 남김. 숙소명·OO 10곳·추정 문장 8곳은 할일.md 참고"
   }
  ],
  "tts": {
