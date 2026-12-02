@@ -195,6 +195,7 @@ header{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justif
 .ask-row .cel-btn{padding:8px 16px}
 .ask-cancel{background:#B9AE9C}
 .ask-copy{background:#8FA7C4}
+.ask-newchk{display:block;text-align:left;font-size:14px;margin:0 0 10px}
 .arch-btn{margin-left:auto;background:#fff;border:2px solid var(--card-line);border-radius:12px;padding:3px 10px;font-size:14px;color:var(--ink);cursor:pointer}
 .arch-list{text-align:left;font-size:13px;line-height:1.6;margin:0 0 10px;color:#6b5f4f}
 .ask-go{background:#E07A4F}
@@ -708,17 +709,22 @@ function openAsk(id){
     <div class="cel-topic">${c.label} · ${esc(d.topic||"주제 없음")}</div>
     <textarea id="askText" rows="4" placeholder="예) 초안 도입부를 더 짧고 친근하게 바꿔 줘"></textarea>
     <input id="askPhoto" type="text" placeholder="사진 폴더 (선택) 예) 규도" autocomplete="off">
+    <label class="chk ask-newchk"><input type="checkbox" id="askNew"> 🌱 새 글로 시작 (지금 글과 상관없는 새 주제)</label>
     <input class="fld ask-key" id="askKey" type="text" placeholder="처음 한 번만: 보내기 코드(또는 등록 링크) 붙여넣기" autocomplete="off">
     <div class="ask-row"><button class="cel-btn jua ask-cancel" type="button">닫기</button><button class="cel-btn jua ask-copy" type="button">복사만</button><button class="cel-btn jua ask-go" type="button">🚀 바로 보내기</button></div>
     <div class="cel-note" id="askNote">사진은 휴대폰 파일 앱 → iCloud Drive → 블로그사진 안의 폴더에 넣고, 그 폴더 이름만 적어 주세요. 사진이 없으면 비워 두면 돼요. 🚀 바로 보내기를 누르면 Mac이 바로 작업을 시작해요.</div></div>`;
   document.body.appendChild(m);
   const ta=m.querySelector("#askText"); setTimeout(()=>ta.focus(),50);
+  const tp=m.querySelector(".cel-topic"), tp0=tp.innerHTML;
+  m.querySelector("#askNew").onchange=e=>{ tp.innerHTML = e.target.checked ? "🌱 새 글 · 주제는 아래에 적어 주세요" : tp0;
+    ta.placeholder = e.target.checked ? "예) 성수 카페 어니언 후기 써 줘. 협찬 아님, 쇼츠는 안 만들어도 돼" : "예) 초안 도입부를 더 짧고 친근하게 바꿔 줘"; };
   const close=()=>m.remove();
   m.querySelector(".ask-cancel").onclick=close;
   m.onclick=e=>{ if(e.target===m) close(); };
   wireSend(m,()=>{
     const body=ta.value.trim(); if(!body){ ta.focus(); return ""; }
     const ph=m.querySelector("#askPhoto").value.trim().replace(/^블로그사진\//,"");
+    if(m.querySelector("#askNew").checked) return `[새 글 시작] ${body}${ph?` / 사진: 블로그사진/${ph}`:""}`;
     return `[${c.nick}(${id})에게] ${d.topic?"주제: "+d.topic+" / ":""}${body}${ph?` / 사진: 블로그사진/${ph}`:""}`;
   });
 }
