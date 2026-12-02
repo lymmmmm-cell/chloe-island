@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "시부야스카이 가는 법·입장권 가격·방문 후기 (12월 후지산 뷰)",
  "keyword": "시부야스카이",
- "updated": "2026-12-02T13:17:22+09:00",
+ "updated": "2026-12-02T13:19:37+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -27,10 +27,15 @@
   },
   {
    "id": "image-maker",
-   "state": "running",
-   "message": "정보 카드 3장 제작 중",
-   "outputs": [],
-   "started": "13:17"
+   "state": "done",
+   "message": "정보 카드 3장 완료 (가격·12월 일몰·반입 금지)",
+   "outputs": [
+    "assets/시부야스카이/01-ticket-price.png",
+    "assets/시부야스카이/02-december-sunset.png",
+    "assets/시부야스카이/03-rooftop-rules.png"
+   ],
+   "started": "13:17",
+   "finished": "13:19"
   },
   {
    "id": "assembler",
@@ -81,6 +86,11 @@
    "time": "13:17",
    "agent": "image-maker",
    "text": "정보 카드 3장 제작 중"
+  },
+  {
+   "time": "13:19",
+   "agent": "image-maker",
+   "text": "정보 카드 3장 완료 (가격·12월 일몰·반입 금지)"
   }
  ],
  "tts": {
