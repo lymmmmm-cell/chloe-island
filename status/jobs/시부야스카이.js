@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "시부야스카이 가는 법·입장권 가격·방문 후기 (12월 후지산 뷰)",
  "keyword": "시부야스카이",
- "updated": "2026-12-02T13:19:41+09:00",
+ "updated": "2026-12-02T13:22:47+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -39,10 +39,16 @@
   },
   {
    "id": "assembler",
-   "state": "running",
-   "message": "발행본·HTML·사진 폴더 조립 중",
-   "outputs": [],
-   "started": "13:19"
+   "state": "done",
+   "message": "발행본·HTML(마루부리 13)·사진 18장 완료, 공백 제외 2,490자, 제휴 자리 4",
+   "outputs": [
+    "publish/시부야스카이.md",
+    "publish/시부야스카이.html",
+    "publish/시부야스카이-사진",
+    "publish/시부야스카이-할일.md"
+   ],
+   "started": "13:19",
+   "finished": "13:22"
   },
   {
    "id": "shorts-maker",
@@ -97,6 +103,11 @@
    "time": "13:19",
    "agent": "assembler",
    "text": "발행본·HTML·사진 폴더 조립 중"
+  },
+  {
+   "time": "13:22",
+   "agent": "assembler",
+   "text": "발행본·HTML(마루부리 13)·사진 18장 완료, 공백 제외 2,490자, 제휴 자리 4"
   }
  ],
  "tts": {
