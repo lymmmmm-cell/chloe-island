@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "미닉스 프로 2년 사용 후기 (쿠팡 파트너스)",
  "keyword": "미닉스-프로",
- "updated": "2026-12-02T20:28:20+09:00",
+ "updated": "2026-12-02T20:30:56+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,10 +17,13 @@
   },
   {
    "id": "writer",
-   "state": "running",
-   "message": "초안 쓰는 중",
-   "outputs": [],
-   "started": "20:28"
+   "state": "done",
+   "message": "초안 완성 2,976자, 이미지 마커 9개, 쿠팡 링크 3개",
+   "outputs": [
+    "draft/미닉스-프로.md"
+   ],
+   "started": "20:28",
+   "finished": "20:30"
   },
   {
    "id": "image-maker",
@@ -67,6 +70,11 @@
    "time": "20:28",
    "agent": "writer",
    "text": "초안 쓰는 중"
+  },
+  {
+   "time": "20:30",
+   "agent": "writer",
+   "text": "제휴링크 본체는 현행 PRO+로(구형 PRO 단종 신호). 추정 문장 7곳은 할일.md로."
   }
  ],
  "tts": {
