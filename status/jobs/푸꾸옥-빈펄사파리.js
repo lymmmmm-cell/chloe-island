@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "푸꾸옥 가족여행 빈펄 사파리 VIP (할머니 팔순, 숙소 세일링클럽)",
  "keyword": "푸꾸옥-빈펄사파리",
- "updated": "2026-12-02T15:20:49+09:00",
+ "updated": "2026-12-02T15:20:53+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,10 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "경험형 초안 작성 중",
+   "outputs": [],
+   "started": "15:20"
   },
   {
    "id": "image-maker",
@@ -55,6 +56,11 @@
    "time": "15:20",
    "agent": "researcher",
    "text": "숙소는 Sailing Club Signature Resort Phu Quoc로 보고 조사(다르면 숙소 부분 재조사 필요)"
+  },
+  {
+   "time": "15:20",
+   "agent": "writer",
+   "text": "경험형 초안 작성 중"
   }
  ],
  "tts": {
