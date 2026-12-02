@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "미닉스 프로 2년 사용 후기 (쿠팡 파트너스)",
  "keyword": "미닉스-프로",
- "updated": "2026-12-02T20:30:56+09:00",
+ "updated": "2026-12-02T20:31:00+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -27,9 +27,10 @@
   },
   {
    "id": "image-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "정보 카드 3장 만드는 중",
+   "outputs": [],
+   "started": "20:31"
   },
   {
    "id": "assembler",
@@ -75,6 +76,11 @@
    "time": "20:30",
    "agent": "writer",
    "text": "제휴링크 본체는 현행 PRO+로(구형 PRO 단종 신호). 추정 문장 7곳은 할일.md로."
+  },
+  {
+   "time": "20:31",
+   "agent": "image-maker",
+   "text": "정보 카드 3장 만드는 중"
   }
  ],
  "tts": {
