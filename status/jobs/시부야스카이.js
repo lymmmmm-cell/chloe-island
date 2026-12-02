@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "시부야스카이 가는 법·입장권 가격·방문 후기 (12월 후지산 뷰)",
  "keyword": "시부야스카이",
- "updated": "2026-12-02T13:19:37+09:00",
+ "updated": "2026-12-02T13:19:41+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -39,9 +39,10 @@
   },
   {
    "id": "assembler",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "발행본·HTML·사진 폴더 조립 중",
+   "outputs": [],
+   "started": "13:19"
   },
   {
    "id": "shorts-maker",
@@ -91,6 +92,11 @@
    "time": "13:19",
    "agent": "image-maker",
    "text": "정보 카드 3장 완료 (가격·12월 일몰·반입 금지)"
+  },
+  {
+   "time": "13:19",
+   "agent": "assembler",
+   "text": "발행본·HTML·사진 폴더 조립 중"
   }
  ],
  "tts": {
