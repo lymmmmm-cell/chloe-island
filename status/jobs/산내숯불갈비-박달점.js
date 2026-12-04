@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "산내숯불갈비 박달점 맛집 후기",
  "keyword": "산내숯불갈비-박달점",
- "updated": "2026-12-04T14:17:28+09:00",
+ "updated": "2026-12-04T14:19:08+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -35,15 +35,14 @@
   },
   {
    "id": "assembler",
-   "state": "done",
-   "message": "발행본 완료: 약 1,930자, 사진 12곳·지도 1곳 비어 있음(사진 폴더 접근 불가), 확인 항목 할일.md 참고",
+   "state": "running",
+   "message": "파일함(iCloud 블로그 사진/산내숯불갈비) 사진 이름 바꿔 저장 + 사진 위치 표시 HTML v2 작업 시작",
    "outputs": [
     "publish/산내숯불갈비-박달점.md",
     "publish/산내숯불갈비-박달점.html",
     "publish/산내숯불갈비-박달점-할일.md"
    ],
-   "started": "09:52",
-   "finished": "14:17"
+   "started": "14:19"
   },
   {
    "id": "shorts-maker",
@@ -113,6 +112,11 @@
    "time": "14:17",
    "agent": "assembler",
    "text": "💬 HTML은 publish/산내숯불갈비-박달점.html 로 09:52에 이미 만들어져 있었어요. 상황판 결과물 목록에 .md만 적혀 있어서 안 보였던 거라, 지금 html과 할일.md도 목록에 추가했어요."
+  },
+  {
+   "time": "14:19",
+   "agent": "assembler",
+   "text": "이전 실행은 '블로그사진'(붙여쓰기)으로 찾아 실패. 실제 폴더는 '블로그 사진/산내숯불갈비'(띄어쓰기), 사진·영상 104개 확인"
   }
  ],
  "tts": {
