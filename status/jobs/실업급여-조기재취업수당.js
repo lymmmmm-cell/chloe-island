@@ -3,13 +3,14 @@
  "demo": false,
  "topic": "실업급여 조기재취업수당 조건·신청 방법 (정보성)",
  "keyword": "실업급여-조기재취업수당",
- "updated": "2026-12-04T14:12:16+09:00",
+ "updated": "2026-12-04T14:12:20+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "실업급여 후속 글 리서치 시작",
+   "outputs": [],
+   "started": "14:12"
   },
   {
    "id": "writer",
@@ -41,6 +42,11 @@
    "time": "14:12",
    "agent": "researcher",
    "text": "새 글 시작: 실업급여 조기재취업수당 조건·신청 방법 (정보성)"
+  },
+  {
+   "time": "14:12",
+   "agent": "researcher",
+   "text": "주제 판단: 지난 글(4차 실업인정) 후속으로 수급 중인 사람이 다음에 많이 찾는 '조기재취업수당'을 골랐어요. 사진 언급이 없어 정보성(해요체) 글로 진행, 쇼츠 요청 없음"
   }
  ],
  "tts": {
