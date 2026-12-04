@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "산내숯불갈비 박달점 맛집 후기",
  "keyword": "산내숯불갈비-박달점",
- "updated": "2026-12-04T09:52:29+09:00",
+ "updated": "2026-12-04T09:53:38+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -35,10 +35,13 @@
   },
   {
    "id": "assembler",
-   "state": "running",
-   "message": "발행본 조립 시작",
-   "outputs": [],
-   "started": "09:52"
+   "state": "done",
+   "message": "발행본 완료: 약 1,930자, 사진 12곳·지도 1곳 비어 있음(사진 폴더 접근 불가), 확인 항목 할일.md 참고",
+   "outputs": [
+    "publish/산내숯불갈비-박달점.md"
+   ],
+   "started": "09:52",
+   "finished": "09:53"
   },
   {
    "id": "shorts-maker",
@@ -93,6 +96,11 @@
    "time": "09:52",
    "agent": "assembler",
    "text": "발행본 조립 시작"
+  },
+  {
+   "time": "09:53",
+   "agent": "assembler",
+   "text": "사진 폴더(블로그사진/산내숯불갈비)를 자동 실행에서 읽지 못해 사진 자리는 마커로 남김. 영업시간·가격·전화는 단일 출처라 할일.md에서 확인 필요"
   }
  ],
  "tts": {
