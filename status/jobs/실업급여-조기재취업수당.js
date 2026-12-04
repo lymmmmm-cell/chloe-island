@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "실업급여 조기재취업수당 조건·신청 방법 (정보성)",
  "keyword": "실업급여-조기재취업수당",
- "updated": "2026-12-04T14:22:06+09:00",
+ "updated": "2026-12-04T14:25:24+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,10 +17,13 @@
   },
   {
    "id": "writer",
-   "state": "running",
-   "message": "초안 쓰는 중",
-   "outputs": [],
-   "started": "14:22"
+   "state": "done",
+   "message": "초안 완성 약 2,900자, 정보 카드 마커 7개",
+   "outputs": [
+    "draft/실업급여-조기재취업수당.md"
+   ],
+   "started": "14:22",
+   "finished": "14:25"
   },
   {
    "id": "image-maker",
@@ -61,6 +64,11 @@
    "time": "14:22",
    "agent": "writer",
    "text": "초안 쓰는 중"
+  },
+  {
+   "time": "14:25",
+   "agent": "writer",
+   "text": "초안 완성 약 2,900자, 정보 카드 마커 7개"
   }
  ],
  "tts": {
