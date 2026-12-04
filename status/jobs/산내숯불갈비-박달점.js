@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "산내숯불갈비 박달점 맛집 후기",
  "keyword": "산내숯불갈비-박달점",
- "updated": "2026-12-04T09:52:03+09:00",
+ "updated": "2026-12-04T09:52:07+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -27,9 +27,10 @@
   },
   {
    "id": "image-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "정보 카드 이미지 작업 시작",
+   "outputs": [],
+   "started": "09:52"
   },
   {
    "id": "assembler",
@@ -75,6 +76,11 @@
    "time": "09:52",
    "agent": "writer",
    "text": "초안 완료: 약 1,900자, 사진 마커 13개"
+  },
+  {
+   "time": "09:52",
+   "agent": "image-maker",
+   "text": "정보 카드 이미지 작업 시작"
   }
  ],
  "tts": {
