@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "산내숯불갈비 박달점 맛집 후기",
  "keyword": "산내숯불갈비-박달점",
- "updated": "2026-12-04T09:48:26+09:00",
+ "updated": "2026-12-04T09:48:31+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,10 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "초안 작성 시작",
+   "outputs": [],
+   "started": "09:48"
   },
   {
    "id": "image-maker",
@@ -61,6 +62,11 @@
    "time": "09:48",
    "agent": "researcher",
    "text": "리서치 완료: 안양 만안구 박달동, 메뉴·가격·영업시간 확인(단일 출처)"
+  },
+  {
+   "time": "09:48",
+   "agent": "writer",
+   "text": "초안 작성 시작"
   }
  ],
  "tts": {
