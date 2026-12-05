@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "화정 맛집 민쿡다시마 후기",
  "keyword": "화정-민쿡다시마",
- "updated": "2026-12-05T23:06:23+09:00",
+ "updated": "2026-12-05T23:06:33+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -31,9 +31,10 @@
   },
   {
    "id": "shorts-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "skipped",
+   "message": "쇼츠 요청 없음",
+   "outputs": [],
+   "finished": "23:06"
   }
  ],
  "log": [
@@ -41,6 +42,11 @@
    "time": "23:06",
    "agent": "researcher",
    "text": "새 글 시작: 화정 맛집 민쿡다시마 후기"
+  },
+  {
+   "time": "23:06",
+   "agent": "shorts-maker",
+   "text": "쇼츠 요청 없음"
   }
  ],
  "tts": {
