@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "화정 맛집 민쿡다시마 후기",
  "keyword": "화정-민쿡다시마",
- "updated": "2026-12-05T23:09:59+09:00",
+ "updated": "2026-12-05T23:10:02+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,10 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "초안 작성 시작",
+   "outputs": [],
+   "started": "23:10"
   },
   {
    "id": "image-maker",
@@ -66,6 +67,11 @@
    "time": "23:09",
    "agent": "researcher",
    "text": "리서치 완료: 상호 민쿡다시마 확인, 화정역 1번 출구 도보권, 12피스 메뉴 2종(특모둠/모둠스페셜)이라 사진 확인 필요"
+  },
+  {
+   "time": "23:10",
+   "agent": "writer",
+   "text": "초안 작성 시작"
   }
  ],
  "tts": {
