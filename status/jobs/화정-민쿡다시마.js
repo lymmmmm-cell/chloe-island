@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "화정 맛집 민쿡다시마 후기",
  "keyword": "화정-민쿡다시마",
- "updated": "2026-12-05T23:14:00+09:00",
+ "updated": "2026-12-05T23:16:43+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -35,10 +35,16 @@
   },
   {
    "id": "assembler",
-   "state": "running",
-   "message": "발행본 조립 시작",
-   "outputs": [],
-   "started": "23:14"
+   "state": "done",
+   "message": "발행본 완성: 사진 25장 배치, 약 1,700자(맛 감상 한두 줄 추가 권장), 09번 사진 영수증 가리기 필요",
+   "outputs": [
+    "publish/화정-민쿡다시마.md",
+    "publish/화정-민쿡다시마.html",
+    "publish/화정-민쿡다시마-할일.md",
+    "publish/화정-민쿡다시마-사진/"
+   ],
+   "started": "23:14",
+   "finished": "23:16"
   },
   {
    "id": "shorts-maker",
@@ -98,6 +104,11 @@
    "time": "23:14",
    "agent": "assembler",
    "text": "발행본 조립 시작"
+  },
+  {
+   "time": "23:16",
+   "agent": "assembler",
+   "text": "주차 문구 블로거 표현 그대로 2곳, 리뷰 이벤트 새우튀김 포함. 확인 필요: 12피스 옵션(3,500/24,500 흔적), 우동·죽 정식 포함 여부, 추정 문장 6곳"
   }
  ],
  "tts": {
