@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "화정 맛집 민쿡다시마 후기",
  "keyword": "화정-민쿡다시마",
- "updated": "2026-12-05T23:13:49+09:00",
+ "updated": "2026-12-05T23:13:56+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -27,10 +27,11 @@
   },
   {
    "id": "image-maker",
-   "state": "running",
-   "message": "정보 카드 이미지 작업 시작",
+   "state": "done",
+   "message": "정보 카드 마커 없음 → 이미지 생성 없음, 사진 마커 16개 유지",
    "outputs": [],
-   "started": "23:13"
+   "started": "23:13",
+   "finished": "23:13"
   },
   {
    "id": "assembler",
@@ -86,6 +87,11 @@
    "time": "23:13",
    "agent": "image-maker",
    "text": "정보 카드 이미지 작업 시작"
+  },
+  {
+   "time": "23:13",
+   "agent": "image-maker",
+   "text": "정보 카드 마커 없음 → 이미지 생성 없음, 사진 마커 16개 유지"
   }
  ],
  "tts": {
