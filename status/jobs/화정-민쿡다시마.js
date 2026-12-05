@@ -3,13 +3,14 @@
  "demo": false,
  "topic": "화정 맛집 민쿡다시마 후기",
  "keyword": "화정-민쿡다시마",
- "updated": "2026-12-05T23:06:33+09:00",
+ "updated": "2026-12-05T23:06:37+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "리서치 시작",
+   "outputs": [],
+   "started": "23:06"
   },
   {
    "id": "writer",
@@ -47,6 +48,11 @@
    "time": "23:06",
    "agent": "shorts-maker",
    "text": "쇼츠 요청 없음"
+  },
+  {
+   "time": "23:06",
+   "agent": "researcher",
+   "text": "지시의 '민국 다시마'는 사진 폴더명 기준 '민쿡다시마'로 보고 진행(리서치에서 상호 확인). 주차: 이마트 주차장 1시간 지원, 10분당 1,000원(블로거 제공). 메뉴: 초밥 정식 + 초밥 12피스, 리뷰 이벤트 새우튀김"
   }
  ],
  "tts": {
