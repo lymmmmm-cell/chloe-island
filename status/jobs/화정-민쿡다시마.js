@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "화정 맛집 민쿡다시마 후기",
  "keyword": "화정-민쿡다시마",
- "updated": "2026-12-05T23:13:45+09:00",
+ "updated": "2026-12-05T23:13:49+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -27,9 +27,10 @@
   },
   {
    "id": "image-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "정보 카드 이미지 작업 시작",
+   "outputs": [],
+   "started": "23:13"
   },
   {
    "id": "assembler",
@@ -80,6 +81,11 @@
    "time": "23:13",
    "agent": "writer",
    "text": "12피스=특모둠초밥(12p) 21,000원(영수증 IMG_1179·주문화면 IMG_1175 근거), 초밥정식 27,000원(영수증 19:43 저녁). 영업시간·휴무는 출처마다 달라 '방문 전 전화 확인'으로"
+  },
+  {
+   "time": "23:13",
+   "agent": "image-maker",
+   "text": "정보 카드 이미지 작업 시작"
   }
  ],
  "tts": {
