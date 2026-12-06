@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "2027년 달라지는 정부 정책 (조회수 키워드)",
  "keyword": "2027-달라지는-정부정책",
- "updated": "2026-12-06T22:07:10+09:00",
+ "updated": "2026-12-06T22:07:13+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -27,9 +27,10 @@
   },
   {
    "id": "image-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "정보 카드 5장 만드는 중",
+   "outputs": [],
+   "started": "22:07"
   },
   {
    "id": "assembler",
@@ -69,6 +70,11 @@
    "time": "22:07",
    "agent": "writer",
    "text": "정책 글이라 제휴링크 없음. 미확정 4건(아동수당법·근로장려금 최종액·월세공제 시행시기·기초연금법)은 '확정 예정'으로 표시, 발행 직전 재확인 필요."
+  },
+  {
+   "time": "22:07",
+   "agent": "image-maker",
+   "text": "정보 카드 5장 만드는 중"
   }
  ],
  "tts": {
