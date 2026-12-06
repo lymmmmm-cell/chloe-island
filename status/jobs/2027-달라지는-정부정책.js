@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "2027년 달라지는 정부 정책 (조회수 키워드)",
  "keyword": "2027-달라지는-정부정책",
- "updated": "2026-12-06T22:11:31+09:00",
+ "updated": "2026-12-06T22:11:35+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -37,10 +37,15 @@
   },
   {
    "id": "assembler",
-   "state": "running",
-   "message": "발행본 조립 중",
-   "outputs": [],
-   "started": "22:10"
+   "state": "done",
+   "message": "발행본 완성 약 2,780자, 카드 5장 — 발행 직전 미확정 4건 재확인",
+   "outputs": [
+    "publish/2027-달라지는-정부정책.md",
+    "publish/2027-달라지는-정부정책.html",
+    "publish/2027-달라지는-정부정책-할일.md"
+   ],
+   "started": "22:10",
+   "finished": "22:11"
   },
   {
    "id": "shorts-maker",
@@ -95,6 +100,11 @@
    "time": "22:11",
    "agent": "shorts-maker",
    "text": "쇼츠 요청 없음"
+  },
+  {
+   "time": "22:11",
+   "agent": "assembler",
+   "text": "발행본 완성 약 2,780자, 카드 5장 — 발행 직전 미확정 4건 재확인"
   }
  ],
  "tts": {
