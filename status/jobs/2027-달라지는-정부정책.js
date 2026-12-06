@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "2027년 달라지는 정부 정책 (조회수 키워드)",
  "keyword": "2027-달라지는-정부정책",
- "updated": "2026-12-06T22:03:48+09:00",
+ "updated": "2026-12-06T22:03:52+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,10 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "정보성 초안 쓰는 중",
+   "outputs": [],
+   "started": "22:03"
   },
   {
    "id": "image-maker",
@@ -55,6 +56,11 @@
    "time": "22:03",
    "agent": "researcher",
    "text": "넓은 '2027 달라지는 것'은 정부·언론이 상위라 서브로, 최저임금은 답이 한 줄이라 제외. 12/2 국회 통과 반영본으로 차별화. 아동기본수당·기초연금 등은 법 개정 전이라 '예정'으로 표시."
+  },
+  {
+   "time": "22:03",
+   "agent": "writer",
+   "text": "정보성 초안 쓰는 중"
   }
  ],
  "tts": {
