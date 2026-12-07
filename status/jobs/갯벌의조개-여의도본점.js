@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "갯벌의 조개 여의도 본점 후기 (조개전골 2인, 토요일 점심)",
  "keyword": "갯벌의조개-여의도본점",
- "updated": "2026-12-07T10:32:19+09:00",
+ "updated": "2026-12-07T10:32:23+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -27,9 +27,10 @@
   },
   {
    "id": "image-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "skipped",
+   "message": "정보 카드 마커 0개라 생략(사진만 사용)",
+   "outputs": [],
+   "finished": "10:32"
   },
   {
    "id": "assembler",
@@ -80,6 +81,11 @@
    "time": "10:32",
    "agent": "writer",
    "text": "초안 완성 약 2,100자, 사진 마커 11개(16장)"
+  },
+  {
+   "time": "10:32",
+   "agent": "image-maker",
+   "text": "정보 카드 마커 0개라 생략(사진만 사용)"
   }
  ],
  "tts": {
