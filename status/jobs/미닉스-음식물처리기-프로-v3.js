@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "미닉스 음식물 처리기 프로",
  "keyword": "미닉스-음식물처리기-프로-v3",
- "updated": "2026-12-07T22:18:08+09:00",
+ "updated": "2026-12-07T22:18:13+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -25,9 +25,13 @@
   },
   {
    "id": "assembler",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "붙여넣기용 HTML 완성, 사진 7장은 블로거가 추가",
+   "outputs": [
+    "publish/미닉스-음식물처리기-프로-v3.html"
+   ],
+   "started": "22:18",
+   "finished": "22:18"
   },
   {
    "id": "shorts-maker",
@@ -41,6 +45,11 @@
    "time": "22:18",
    "agent": "researcher",
    "text": "새 글 시작: 미닉스 음식물 처리기 프로"
+  },
+  {
+   "time": "22:18",
+   "agent": "assembler",
+   "text": "붙여넣기용 HTML 완성, 사진 7장은 블로거가 추가"
   }
  ],
  "tts": {
