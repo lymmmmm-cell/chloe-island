@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "갯벌의 조개 여의도 본점 후기 (조개전골 2인, 토요일 점심)",
  "keyword": "갯벌의조개-여의도본점",
- "updated": "2026-12-07T10:29:23+09:00",
+ "updated": "2026-12-07T10:29:27+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,10 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "running",
+   "message": "초안 쓰는 중",
+   "outputs": [],
+   "started": "10:29"
   },
   {
    "id": "image-maker",
@@ -66,6 +67,11 @@
    "time": "10:29",
    "agent": "researcher",
    "text": "여의도에 2곳(본점=국회의사당역 극동VIP빌딩, 여의도역점=아일렉스)이라 인스타·알바몬 '여의도본점' 표기로 극동VIP빌딩 매장으로 판단. 가격은 카카오맵 옛값(49,000원) 대신 현장 사진 가격 사용."
+  },
+  {
+   "time": "10:29",
+   "agent": "writer",
+   "text": "초안 쓰는 중"
   }
  ],
  "tts": {
