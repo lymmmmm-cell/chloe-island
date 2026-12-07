@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "갯벌의 조개 여의도 본점 후기 (조개전골 2인, 토요일 점심)",
  "keyword": "갯벌의조개-여의도본점",
- "updated": "2026-12-07T10:37:05+09:00",
+ "updated": "2026-12-07T10:38:14+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -35,10 +35,15 @@
   },
   {
    "id": "assembler",
-   "state": "running",
-   "message": "v2 발행본 조립 중",
-   "outputs": [],
-   "started": "10:37"
+   "state": "done",
+   "message": "v2 발행본 완성 2,076자, 사진 16장 · 할일 확인 필요",
+   "outputs": [
+    "publish/갯벌의조개-여의도본점-v2.md",
+    "publish/갯벌의조개-여의도본점-v2.html",
+    "publish/갯벌의조개-여의도본점-v2-할일.md"
+   ],
+   "started": "10:37",
+   "finished": "10:38"
   },
   {
    "id": "shorts-maker",
@@ -108,6 +113,11 @@
    "time": "10:37",
    "agent": "assembler",
    "text": "v2 발행본 조립 중"
+  },
+  {
+   "time": "10:38",
+   "agent": "assembler",
+   "text": "최종본은 -v2. 확인할 것: 극동VIP빌딩 2층 매장이 맞는지, 결제 금액 59,000원, 추정 문장 8개, iCloud에서 내려받지 못해 빠진 사진 14장."
   }
  ],
  "tts": {
