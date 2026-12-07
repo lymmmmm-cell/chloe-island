@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "푸꾸옥 가족여행 빈펄 사파리 VIP (할머니 팔순, 숙소 세일링클럽)",
  "keyword": "푸꾸옥-빈펄사파리",
- "updated": "2026-12-07T11:37:55+09:00",
+ "updated": "2026-12-07T11:42:05+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -40,15 +40,20 @@
   },
   {
    "id": "assembler",
-   "state": "running",
-   "message": "사진 16장 변환 완료, 사진 넣어 -v2 조합 중",
+   "state": "done",
+   "message": "사진 넣은 v2 완성: 사진 13장 배치, 남은 사진 자리 5(세일링클럽·점심·단체), OO 0곳",
    "outputs": [
     "publish/푸꾸옥-빈펄사파리.md",
     "publish/푸꾸옥-빈펄사파리.html",
     "publish/푸꾸옥-빈펄사파리-할일.md",
-    "publish/푸꾸옥-빈펄사파리-사진"
+    "publish/푸꾸옥-빈펄사파리-사진",
+    "publish/푸꾸옥-빈펄사파리-v2.md",
+    "publish/푸꾸옥-빈펄사파리-v2.html",
+    "publish/푸꾸옥-빈펄사파리-v2-할일.md",
+    "publish/푸꾸옥-빈펄사파리-v2-사진"
    ],
-   "started": "11:37"
+   "started": "11:37",
+   "finished": "11:42"
   },
   {
    "id": "shorts-maker",
@@ -123,6 +128,11 @@
    "time": "11:37",
    "agent": "assembler",
    "text": "tools/convert_photos.py로 사진 16장 JPEG 변환 → assets/푸꾸옥-빈펄사파리/photos/ (iCloud 원본 그대로, 영상 1개는 쇼츠 요청 없어 제외)"
+  },
+  {
+   "time": "11:42",
+   "agent": "assembler",
+   "text": "확인 필요: 대표 사진에 가족 얼굴이 나와서 모자이크할지, 코끼리 사진 속 어르신이 할머니가 맞는지. 인원·결제액 같은 OO 10곳은 확인할 수 없어서 빼거나 일반적인 표현으로 바꿈. 숙소 사진이 없어서 세일링클럽 사진 자리 3곳이 비어 있음"
   }
  ],
  "tts": {
