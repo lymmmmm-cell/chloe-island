@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "푸꾸옥 가족여행 빈펄 사파리 VIP (할머니 팔순, 숙소 세일링클럽)",
  "keyword": "푸꾸옥-빈펄사파리",
- "updated": "2026-12-07T11:36:53+09:00",
+ "updated": "2026-12-07T11:37:55+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -41,14 +41,14 @@
   {
    "id": "assembler",
    "state": "running",
-   "message": "블로거 답(다시 시도) 받아 사진 폴더 다시 확인 중",
+   "message": "사진 16장 변환 완료, 사진 넣어 -v2 조합 중",
    "outputs": [
     "publish/푸꾸옥-빈펄사파리.md",
     "publish/푸꾸옥-빈펄사파리.html",
     "publish/푸꾸옥-빈펄사파리-할일.md",
     "publish/푸꾸옥-빈펄사파리-사진"
    ],
-   "started": "11:36"
+   "started": "11:37"
   },
   {
    "id": "shorts-maker",
@@ -118,6 +118,11 @@
    "time": "11:36",
    "agent": "assembler",
    "text": "폴더 이름이 '블로그 사진'(띄어쓰기)으로 확인됨, 사진 16장·영상 1개 보임"
+  },
+  {
+   "time": "11:37",
+   "agent": "assembler",
+   "text": "tools/convert_photos.py로 사진 16장 JPEG 변환 → assets/푸꾸옥-빈펄사파리/photos/ (iCloud 원본 그대로, 영상 1개는 쇼츠 요청 없어 제외)"
   }
  ],
  "tts": {
