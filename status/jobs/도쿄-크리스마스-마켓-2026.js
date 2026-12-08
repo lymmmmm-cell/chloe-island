@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "2026 도쿄 크리스마스 마켓 요금·위치·가는 법",
  "keyword": "도쿄-크리스마스-마켓-2026",
- "updated": "2026-12-08T12:24:40+09:00",
+ "updated": "2026-12-08T12:24:44+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -35,9 +35,14 @@
   },
   {
    "id": "assembler",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "붙여넣기용 HTML과 사진 11장 완성",
+   "outputs": [
+    "publish/도쿄-크리스마스-마켓-2026-v2.html",
+    "publish/도쿄-크리스마스-마켓-2026-v2-사진"
+   ],
+   "started": "12:24",
+   "finished": "12:24"
   },
   {
    "id": "shorts-maker",
@@ -72,6 +77,11 @@
    "time": "12:24",
    "agent": "shorts-maker",
    "text": "쇼츠 요청 없음"
+  },
+  {
+   "time": "12:24",
+   "agent": "assembler",
+   "text": "붙여넣기용 HTML과 사진 11장 완성"
   }
  ],
  "tts": {
