@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "고터 크리스마스 트리·소품 시장",
  "keyword": "고터-크리스마스-시장",
- "updated": "2026-12-08T14:02:05+09:00",
+ "updated": "2026-12-08T14:02:09+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,13 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "초안 완성",
+   "outputs": [
+    "draft/고터-크리스마스-시장-v3.md"
+   ],
+   "started": "14:02",
+   "finished": "14:02"
   },
   {
    "id": "image-maker",
@@ -50,6 +54,11 @@
    "time": "14:02",
    "agent": "researcher",
    "text": "리서치 완료"
+  },
+  {
+   "time": "14:02",
+   "agent": "writer",
+   "text": "초안 완성"
   }
  ],
  "tts": {
