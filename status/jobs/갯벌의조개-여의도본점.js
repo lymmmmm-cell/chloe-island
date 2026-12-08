@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "갯벌의 조개 여의도 본점 후기 (조개전골 2인, 토요일 점심)",
  "keyword": "갯벌의조개-여의도본점",
- "updated": "2026-12-08T16:15:23+09:00",
+ "updated": "2026-12-08T16:28:35+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -48,11 +48,12 @@
   {
    "id": "shorts-maker",
    "state": "done",
-   "message": "쇼츠 완성 28초, 18.6MB",
+   "message": "저용량본 v2 완성 28초, 14.0MB (화질 같음)",
    "outputs": [
-    "shorts/갯벌의조개-여의도본점/final-shorts.mp4"
+    "shorts/갯벌의조개-여의도본점/final-shorts.mp4",
+    "shorts/갯벌의조개-여의도본점/final-shorts-v2.mp4"
    ],
-   "finished": "16:15",
+   "finished": "16:28",
    "started": "16:15"
   }
  ],
@@ -126,6 +127,11 @@
    "time": "16:15",
    "agent": "shorts-maker",
    "text": "쇼츠 완성 28초, 18.6MB"
+  },
+  {
+   "time": "16:28",
+   "agent": "shorts-maker",
+   "text": "저용량본 v2 완성 28초, 14.0MB (화질 같음)"
   }
  ],
  "tts": {
