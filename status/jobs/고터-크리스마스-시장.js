@@ -1,0 +1,52 @@
+// job_status.py가 만든 파일. 직접 고치지 마세요.
+(window.PIPELINE_JOBS = window.PIPELINE_JOBS || {})["고터-크리스마스-시장"] = {
+ "demo": false,
+ "topic": "고터 크리스마스 트리·소품 시장",
+ "keyword": "고터-크리스마스-시장",
+ "updated": "2026-12-08T14:02:01+09:00",
+ "stages": [
+  {
+   "id": "researcher",
+   "state": "idle",
+   "message": "",
+   "outputs": []
+  },
+  {
+   "id": "writer",
+   "state": "idle",
+   "message": "",
+   "outputs": []
+  },
+  {
+   "id": "image-maker",
+   "state": "idle",
+   "message": "",
+   "outputs": []
+  },
+  {
+   "id": "assembler",
+   "state": "idle",
+   "message": "",
+   "outputs": []
+  },
+  {
+   "id": "shorts-maker",
+   "state": "idle",
+   "message": "",
+   "outputs": []
+  }
+ ],
+ "log": [
+  {
+   "time": "14:02",
+   "agent": "researcher",
+   "text": "새 글 시작: 고터 크리스마스 트리·소품 시장"
+  }
+ ],
+ "tts": {
+  "month": "2026-12",
+  "used": 180,
+  "limit": 1000000,
+  "voice": "Chirp3-HD Leda"
+ }
+};
