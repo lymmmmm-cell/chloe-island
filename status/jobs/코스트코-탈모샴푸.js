@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "코스트코 트리셀 탈모샴푸 후기",
  "keyword": "코스트코-탈모샴푸",
- "updated": "2026-12-08T10:24:34+09:00",
+ "updated": "2026-12-08T10:24:38+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -35,9 +35,14 @@
   },
   {
    "id": "assembler",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "붙여넣기용 HTML과 사진 16장 완성",
+   "outputs": [
+    "publish/코스트코-탈모샴푸-v2.html",
+    "publish/코스트코-탈모샴푸-v2-사진"
+   ],
+   "started": "10:24",
+   "finished": "10:24"
   },
   {
    "id": "shorts-maker",
@@ -77,6 +82,11 @@
    "time": "10:24",
    "agent": "shorts-maker",
    "text": "쇼츠 요청 없음"
+  },
+  {
+   "time": "10:24",
+   "agent": "assembler",
+   "text": "붙여넣기용 HTML과 사진 16장 완성"
   }
  ],
  "tts": {
