@@ -1,0 +1,57 @@
+// job_status.py가 만든 파일. 직접 고치지 마세요.
+(window.PIPELINE_JOBS = window.PIPELINE_JOBS || {})["포항-청림-아지매-등푸른막회"] = {
+ "demo": false,
+ "topic": "포항-청림-아지매-등푸른막회",
+ "keyword": "포항-청림-아지매-등푸른막회",
+ "updated": "2026-12-09T11:04:36+09:00",
+ "stages": [
+  {
+   "id": "researcher",
+   "state": "idle",
+   "message": "",
+   "outputs": []
+  },
+  {
+   "id": "writer",
+   "state": "idle",
+   "message": "",
+   "outputs": []
+  },
+  {
+   "id": "image-maker",
+   "state": "idle",
+   "message": "",
+   "outputs": []
+  },
+  {
+   "id": "assembler",
+   "state": "done",
+   "message": "붙여넣기용 HTML 완성, 사진 3곳 비어 있음",
+   "outputs": [
+    "publish/포항-청림-아지매-등푸른막회-v2.html",
+    "publish/포항-청림-아지매-등푸른막회-v2-사진"
+   ],
+   "started": "11:04",
+   "finished": "11:04"
+  },
+  {
+   "id": "shorts-maker",
+   "state": "idle",
+   "message": "",
+   "outputs": []
+  }
+ ],
+ "log": [
+  {
+   "time": "11:04",
+   "agent": "assembler",
+   "text": "붙여넣기용 HTML 완성, 사진 3곳 비어 있음"
+  }
+ ],
+ "tts": {
+  "month": "2026-12",
+  "used": 180,
+  "limit": 1000000,
+  "voice": "Chirp3-HD Leda"
+ }
+};
