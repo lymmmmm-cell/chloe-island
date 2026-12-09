@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "어벤져스 둠스데이 특별관 비교",
  "keyword": "어벤져스-둠스데이-특별관",
- "updated": "2026-12-09T11:04:08+09:00",
+ "updated": "2026-12-09T11:04:11+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,13 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "초안 완성",
+   "outputs": [
+    "draft/어벤져스-둠스데이-특별관-v2.md"
+   ],
+   "started": "11:04",
+   "finished": "11:04"
   },
   {
    "id": "image-maker",
@@ -50,6 +54,11 @@
    "time": "11:04",
    "agent": "researcher",
    "text": "리서치 완료"
+  },
+  {
+   "time": "11:04",
+   "agent": "writer",
+   "text": "초안 완성"
   }
  ],
  "tts": {
