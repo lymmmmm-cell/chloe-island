@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "지축역 횡성엄마손추어탕",
  "keyword": "지축역-추어탕-v2",
- "updated": "2026-12-07T21:47:04+09:00",
+ "updated": "2026-12-09T17:15:28+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -36,9 +36,13 @@
   },
   {
    "id": "shorts-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "쇼츠 완성 17초, 13.4MB",
+   "outputs": [
+    "shorts/횡성엄마손추어탕/final-shorts-v2.mp4"
+   ],
+   "started": "17:15",
+   "finished": "17:15"
   }
  ],
  "log": [
@@ -51,6 +55,11 @@
    "time": "21:47",
    "agent": "assembler",
    "text": "붙여넣기용 HTML 완성, 사진 12장"
+  },
+  {
+   "time": "17:15",
+   "agent": "shorts-maker",
+   "text": "쇼츠 완성 17초, 13.4MB"
   }
  ],
  "tts": {
