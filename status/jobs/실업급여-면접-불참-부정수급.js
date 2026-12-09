@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "실업급여 면접 불참, 부정수급일까",
  "keyword": "실업급여-면접-불참-부정수급",
- "updated": "2026-12-09T11:11:02+09:00",
+ "updated": "2026-12-09T11:11:06+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -41,9 +41,10 @@
   },
   {
    "id": "shorts-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "skipped",
+   "message": "쇼츠 요청 없음",
+   "outputs": [],
+   "finished": "11:11"
   }
  ],
  "log": [
@@ -66,6 +67,11 @@
    "time": "11:11",
    "agent": "image-maker",
    "text": "정보 카드 2장 완료"
+  },
+  {
+   "time": "11:11",
+   "agent": "shorts-maker",
+   "text": "쇼츠 요청 없음"
   }
  ],
  "tts": {
