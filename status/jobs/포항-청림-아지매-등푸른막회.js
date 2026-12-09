@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "포항-청림-아지매-등푸른막회",
  "keyword": "포항-청림-아지매-등푸른막회",
- "updated": "2026-12-09T11:04:47+09:00",
+ "updated": "2026-12-09T11:04:50+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -25,9 +25,11 @@
   },
   {
    "id": "image-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "사진 11장 정리",
+   "outputs": [],
+   "started": "11:04",
+   "finished": "11:04"
   },
   {
    "id": "assembler",
@@ -62,6 +64,11 @@
    "time": "11:04",
    "agent": "writer",
    "text": "초안 완성"
+  },
+  {
+   "time": "11:04",
+   "agent": "image-maker",
+   "text": "사진 11장 정리"
   }
  ],
  "tts": {
