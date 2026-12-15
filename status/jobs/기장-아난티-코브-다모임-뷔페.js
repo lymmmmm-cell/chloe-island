@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "기장 아난티 코브 다모임 뷔페",
  "keyword": "기장-아난티-코브-다모임-뷔페",
- "updated": "2026-12-15T22:14:04+09:00",
+ "updated": "2026-12-15T22:14:08+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,13 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "초안 완성",
+   "outputs": [
+    "draft/기장-아난티-코브-다모임-뷔페-v2.md"
+   ],
+   "started": "22:14",
+   "finished": "22:14"
   },
   {
    "id": "image-maker",
@@ -50,6 +54,11 @@
    "time": "22:14",
    "agent": "researcher",
    "text": "리서치 완료"
+  },
+  {
+   "time": "22:14",
+   "agent": "writer",
+   "text": "초안 완성"
   }
  ],
  "tts": {
