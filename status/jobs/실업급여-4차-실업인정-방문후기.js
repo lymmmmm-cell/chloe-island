@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "실업급여 4차 실업인정 방문 후기",
  "keyword": "실업급여-4차-실업인정-방문후기",
- "updated": "2026-12-15T13:52:55+09:00",
+ "updated": "2026-12-15T13:54:17+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -36,12 +36,14 @@
   {
    "id": "assembler",
    "state": "done",
-   "message": "붙여넣기용 HTML 완성, 사진 자리 4곳",
+   "message": "v3 HTML 완성(카드 2장). 사진 자리 5곳 남음",
    "outputs": [
-    "publish/실업급여-4차-실업인정-방문후기-v2.html"
+    "publish/실업급여-4차-실업인정-방문후기-v2.html",
+    "publish/실업급여-4차-실업인정-방문후기-v3.html",
+    "publish/실업급여-4차-실업인정-방문후기-v3-사진"
    ],
    "started": "13:52",
-   "finished": "13:52"
+   "finished": "13:54"
   },
   {
    "id": "shorts-maker",
@@ -81,6 +83,11 @@
    "time": "13:52",
    "agent": "assembler",
    "text": "붙여넣기용 HTML 완성, 사진 자리 4곳"
+  },
+  {
+   "time": "13:54",
+   "agent": "assembler",
+   "text": "v3 HTML 완성(카드 2장). 사진 자리 5곳 남음"
   }
  ],
  "tts": {
