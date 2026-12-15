@@ -3,13 +3,17 @@
  "demo": false,
  "topic": "포항 한재촌 후기",
  "keyword": "포항-한재촌",
- "updated": "2026-12-15T10:05:18+09:00",
+ "updated": "2026-12-15T10:05:21+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "리서치 완료",
+   "outputs": [
+    "research/포항-한재촌.md"
+   ],
+   "started": "10:05",
+   "finished": "10:05"
   },
   {
    "id": "writer",
@@ -41,6 +45,11 @@
    "time": "10:05",
    "agent": "researcher",
    "text": "새 글 시작: 포항 한재촌 후기"
+  },
+  {
+   "time": "10:05",
+   "agent": "researcher",
+   "text": "리서치 완료"
   }
  ],
  "tts": {
