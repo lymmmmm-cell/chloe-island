@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "실업급여 4차 실업인정 방문 후기",
  "keyword": "실업급여-4차-실업인정-방문후기",
- "updated": "2026-12-15T13:54:17+09:00",
+ "updated": "2026-12-15T14:46:05+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -28,10 +28,10 @@
   {
    "id": "image-maker",
    "state": "done",
-   "message": "사진은 블로거가 직접 넣음",
+   "message": "카드 3장 추가(대표, 입사지원, 심리검사)",
    "outputs": [],
    "started": "13:52",
-   "finished": "13:52"
+   "finished": "14:46"
   },
   {
    "id": "assembler",
@@ -88,6 +88,11 @@
    "time": "13:54",
    "agent": "assembler",
    "text": "v3 HTML 완성(카드 2장). 사진 자리 5곳 남음"
+  },
+  {
+   "time": "14:46",
+   "agent": "image-maker",
+   "text": "카드 3장 추가(대표, 입사지원, 심리검사)"
   }
  ],
  "tts": {
