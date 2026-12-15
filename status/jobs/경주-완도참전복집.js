@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "경주 완도참전복집 후기",
  "keyword": "경주-완도참전복집",
- "updated": "2026-12-15T10:02:53+09:00",
+ "updated": "2026-12-15T10:02:57+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -35,9 +35,14 @@
   },
   {
    "id": "assembler",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "붙여넣기용 HTML과 사진 10장 완성",
+   "outputs": [
+    "publish/경주-완도참전복집-v3.html",
+    "publish/경주-완도참전복집-v3-사진"
+   ],
+   "started": "10:02",
+   "finished": "10:02"
   },
   {
    "id": "shorts-maker",
@@ -72,6 +77,11 @@
    "time": "10:02",
    "agent": "shorts-maker",
    "text": "쇼츠 요청 없음"
+  },
+  {
+   "time": "10:02",
+   "agent": "assembler",
+   "text": "붙여넣기용 HTML과 사진 10장 완성"
   }
  ],
  "tts": {
