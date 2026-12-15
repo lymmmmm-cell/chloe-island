@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "기장 아난티 빌라쥬 캐빈 U 후기",
  "keyword": "기장-아난티-빌라쥬-캐빈U",
- "updated": "2026-12-15T10:15:09+09:00",
+ "updated": "2026-12-15T10:15:12+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,13 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "초안 완성",
+   "outputs": [
+    "draft/기장-아난티-빌라쥬-캐빈U-v2.md"
+   ],
+   "started": "10:15",
+   "finished": "10:15"
   },
   {
    "id": "image-maker",
@@ -50,6 +54,11 @@
    "time": "10:15",
    "agent": "researcher",
    "text": "리서치 완료"
+  },
+  {
+   "time": "10:15",
+   "agent": "writer",
+   "text": "초안 완성"
   }
  ],
  "tts": {
