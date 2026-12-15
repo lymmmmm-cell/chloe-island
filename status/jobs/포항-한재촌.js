@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "포항 한재촌 후기",
  "keyword": "포항-한재촌",
- "updated": "2026-12-15T10:05:25+09:00",
+ "updated": "2026-12-15T10:05:28+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -27,9 +27,11 @@
   },
   {
    "id": "image-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "사진 12장 정리",
+   "outputs": [],
+   "started": "10:05",
+   "finished": "10:05"
   },
   {
    "id": "assembler",
@@ -59,6 +61,11 @@
    "time": "10:05",
    "agent": "writer",
    "text": "초안 완성"
+  },
+  {
+   "time": "10:05",
+   "agent": "image-maker",
+   "text": "사진 12장 정리"
   }
  ],
  "tts": {
