@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "포항-청림-아지매-등푸른막회",
  "keyword": "포항-청림-아지매-등푸른막회",
- "updated": "2026-12-15T15:01:19+09:00",
+ "updated": "2026-12-15T15:01:41+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -37,13 +37,15 @@
   {
    "id": "assembler",
    "state": "done",
-   "message": "붙여넣기용 HTML 완성, 사진 3곳 비어 있음",
+   "message": "붙여넣기용 HTML v3 완성(사진 21장+gif 2개)",
    "outputs": [
     "publish/포항-청림-아지매-등푸른막회-v2.html",
-    "publish/포항-청림-아지매-등푸른막회-v2-사진"
+    "publish/포항-청림-아지매-등푸른막회-v2-사진",
+    "publish/포항-청림-아지매-등푸른막회-v3.html",
+    "publish/포항-청림-아지매-등푸른막회-v3-사진"
    ],
    "started": "11:04",
-   "finished": "11:04"
+   "finished": "15:01"
   },
   {
    "id": "shorts-maker",
@@ -92,6 +94,11 @@
    "time": "15:01",
    "agent": "writer",
    "text": "초안 v3 완성"
+  },
+  {
+   "time": "15:01",
+   "agent": "assembler",
+   "text": "붙여넣기용 HTML v3 완성(사진 21장+gif 2개)"
   }
  ],
  "tts": {
