@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "황리단길 타르당 후기",
  "keyword": "경주-황리단길-타르당",
- "updated": "2026-12-15T10:09:26+09:00",
+ "updated": "2026-12-15T10:09:30+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -41,9 +41,10 @@
   },
   {
    "id": "shorts-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "skipped",
+   "message": "쇼츠 요청 없음",
+   "outputs": [],
+   "finished": "10:09"
   }
  ],
  "log": [
@@ -66,6 +67,11 @@
    "time": "10:09",
    "agent": "image-maker",
    "text": "사진 8장 정리"
+  },
+  {
+   "time": "10:09",
+   "agent": "shorts-maker",
+   "text": "쇼츠 요청 없음"
   }
  ],
  "tts": {
