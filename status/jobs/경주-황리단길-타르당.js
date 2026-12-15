@@ -3,13 +3,17 @@
  "demo": false,
  "topic": "황리단길 타르당 후기",
  "keyword": "경주-황리단길-타르당",
- "updated": "2026-12-15T10:09:15+09:00",
+ "updated": "2026-12-15T10:09:19+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "리서치 완료",
+   "outputs": [
+    "research/경주-황리단길-타르당-v2.md"
+   ],
+   "started": "10:09",
+   "finished": "10:09"
   },
   {
    "id": "writer",
@@ -41,6 +45,11 @@
    "time": "10:09",
    "agent": "researcher",
    "text": "새 글 시작: 황리단길 타르당 후기"
+  },
+  {
+   "time": "10:09",
+   "agent": "researcher",
+   "text": "리서치 완료"
   }
  ],
  "tts": {
