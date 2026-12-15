@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "포항 한재촌 후기",
  "keyword": "포항-한재촌",
- "updated": "2026-12-15T10:05:35+09:00",
+ "updated": "2026-12-15T10:10:01+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -36,13 +36,15 @@
   {
    "id": "assembler",
    "state": "done",
-   "message": "붙여넣기용 HTML과 사진 12장 완성",
+   "message": "두호점으로 고친 HTML 완성(v4-v2)",
    "outputs": [
     "publish/포항-한재촌-v3.html",
-    "publish/포항-한재촌-v3-사진"
+    "publish/포항-한재촌-v3-사진",
+    "publish/포항-한재촌-v4-v2.html",
+    "publish/포항-한재촌-v4-v2-사진"
    ],
    "started": "10:05",
-   "finished": "10:05"
+   "finished": "10:10"
   },
   {
    "id": "shorts-maker",
@@ -82,6 +84,11 @@
    "time": "10:05",
    "agent": "assembler",
    "text": "붙여넣기용 HTML과 사진 12장 완성"
+  },
+  {
+   "time": "10:10",
+   "agent": "assembler",
+   "text": "두호점으로 고친 HTML 완성(v4-v2)"
   }
  ],
  "tts": {
