@@ -3,13 +3,17 @@
  "demo": false,
  "topic": "경주 완도참전복집 후기",
  "keyword": "경주-완도참전복집",
- "updated": "2026-12-15T10:02:39+09:00",
+ "updated": "2026-12-15T10:02:43+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "리서치 완료",
+   "outputs": [
+    "research/경주-완도참전복집-v2.md"
+   ],
+   "started": "10:02",
+   "finished": "10:02"
   },
   {
    "id": "writer",
@@ -41,6 +45,11 @@
    "time": "10:02",
    "agent": "researcher",
    "text": "새 글 시작: 경주 완도참전복집 후기"
+  },
+  {
+   "time": "10:02",
+   "agent": "researcher",
+   "text": "리서치 완료"
   }
  ],
  "tts": {
