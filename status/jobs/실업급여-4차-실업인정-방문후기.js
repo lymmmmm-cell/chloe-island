@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "실업급여 4차 실업인정 방문 후기",
  "keyword": "실업급여-4차-실업인정-방문후기",
- "updated": "2026-12-15T13:52:41+09:00",
+ "updated": "2026-12-15T13:52:45+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -17,9 +17,13 @@
   },
   {
    "id": "writer",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "초안 완성",
+   "outputs": [
+    "draft/실업급여-4차-실업인정-방문후기-v2.md"
+   ],
+   "started": "13:52",
+   "finished": "13:52"
   },
   {
    "id": "image-maker",
@@ -50,6 +54,11 @@
    "time": "13:52",
    "agent": "researcher",
    "text": "리서치 완료"
+  },
+  {
+   "time": "13:52",
+   "agent": "writer",
+   "text": "초안 완성"
   }
  ],
  "tts": {
