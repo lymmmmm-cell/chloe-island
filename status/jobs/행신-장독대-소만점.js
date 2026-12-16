@@ -3,13 +3,17 @@
  "demo": false,
  "topic": "행신 장독대 소만점 반찬가게",
  "keyword": "행신-장독대-소만점",
- "updated": "2026-12-16T12:41:22+09:00",
+ "updated": "2026-12-16T12:41:26+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "리서치 완료",
+   "outputs": [
+    "research/행신-장독대-소만점.md"
+   ],
+   "started": "12:41",
+   "finished": "12:41"
   },
   {
    "id": "writer",
@@ -41,6 +45,11 @@
    "time": "12:41",
    "agent": "researcher",
    "text": "새 글 시작: 행신 장독대 소만점 반찬가게"
+  },
+  {
+   "time": "12:41",
+   "agent": "researcher",
+   "text": "리서치 완료"
   }
  ],
  "tts": {
