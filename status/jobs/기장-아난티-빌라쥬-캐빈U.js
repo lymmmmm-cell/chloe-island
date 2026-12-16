@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "기장 아난티 빌라쥬 캐빈 U 후기",
  "keyword": "기장-아난티-빌라쥬-캐빈U",
- "updated": "2026-12-16T16:35:06+09:00",
+ "updated": "2026-12-16T16:36:58+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -37,15 +37,17 @@
   {
    "id": "assembler",
    "state": "done",
-   "message": "붙여넣기용 HTML v3, 사진 51장 전부 사용",
+   "message": "엄마 환갑 여행 내용 반영 v4, 사진 51장",
    "outputs": [
     "publish/기장-아난티-빌라쥬-캐빈U-v2.html",
     "publish/기장-아난티-빌라쥬-캐빈U-v2-사진",
     "publish/기장-아난티-빌라쥬-캐빈U-v3.html",
-    "publish/기장-아난티-빌라쥬-캐빈U-v3-사진"
+    "publish/기장-아난티-빌라쥬-캐빈U-v3-사진",
+    "publish/기장-아난티-빌라쥬-캐빈U-v4.html",
+    "publish/기장-아난티-빌라쥬-캐빈U-v4-사진"
    ],
    "started": "10:15",
-   "finished": "16:35"
+   "finished": "16:36"
   },
   {
    "id": "shorts-maker",
@@ -100,6 +102,11 @@
    "time": "16:35",
    "agent": "assembler",
    "text": "붙여넣기용 HTML v3, 사진 51장 전부 사용"
+  },
+  {
+   "time": "16:36",
+   "agent": "assembler",
+   "text": "엄마 환갑 여행 내용 반영 v4, 사진 51장"
   }
  ],
  "tts": {
