@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "행신 장독대 소만점 반찬가게",
  "keyword": "행신-장독대-소만점",
- "updated": "2026-12-16T12:41:36+09:00",
+ "updated": "2026-12-16T12:41:40+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -35,9 +35,14 @@
   },
   {
    "id": "assembler",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "붙여넣기용 HTML과 사진 16장 완성",
+   "outputs": [
+    "publish/행신-장독대-소만점-v2.html",
+    "publish/행신-장독대-소만점-v2-사진"
+   ],
+   "started": "12:41",
+   "finished": "12:41"
   },
   {
    "id": "shorts-maker",
@@ -72,6 +77,11 @@
    "time": "12:41",
    "agent": "shorts-maker",
    "text": "쇼츠 요청 없음"
+  },
+  {
+   "time": "12:41",
+   "agent": "assembler",
+   "text": "붙여넣기용 HTML과 사진 16장 완성"
   }
  ],
  "tts": {
