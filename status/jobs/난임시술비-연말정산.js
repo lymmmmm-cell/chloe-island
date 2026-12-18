@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "난임시술비 연말정산",
  "keyword": "난임시술비-연말정산",
- "updated": "2026-12-18T10:41:29+09:00",
+ "updated": "2026-12-18T10:41:32+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -27,9 +27,11 @@
   },
   {
    "id": "image-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "정보 카드 5장",
+   "outputs": [],
+   "started": "10:41",
+   "finished": "10:41"
   },
   {
    "id": "assembler",
@@ -59,6 +61,11 @@
    "time": "10:41",
    "agent": "writer",
    "text": "초안 완성 2011자"
+  },
+  {
+   "time": "10:41",
+   "agent": "image-maker",
+   "text": "정보 카드 5장"
   }
  ],
  "tts": {
