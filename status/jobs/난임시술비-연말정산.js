@@ -3,13 +3,17 @@
  "demo": false,
  "topic": "난임시술비 연말정산",
  "keyword": "난임시술비-연말정산",
- "updated": "2026-12-18T10:41:21+09:00",
+ "updated": "2026-12-18T10:41:25+09:00",
  "stages": [
   {
    "id": "researcher",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "done",
+   "message": "리서치 완료",
+   "outputs": [
+    "research/난임시술비-연말정산.md"
+   ],
+   "started": "10:41",
+   "finished": "10:41"
   },
   {
    "id": "writer",
@@ -41,6 +45,11 @@
    "time": "10:41",
    "agent": "researcher",
    "text": "새 글 시작: 난임시술비 연말정산"
+  },
+  {
+   "time": "10:41",
+   "agent": "researcher",
+   "text": "리서치 완료"
   }
  ],
  "tts": {
