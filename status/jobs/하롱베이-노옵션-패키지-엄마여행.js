@@ -3,7 +3,7 @@
  "demo": false,
  "topic": "하롱베이 노옵션 패키지 엄마여행",
  "keyword": "하롱베이-노옵션-패키지-엄마여행",
- "updated": "2026-12-18T10:31:31+09:00",
+ "updated": "2026-12-18T10:31:35+09:00",
  "stages": [
   {
    "id": "researcher",
@@ -41,9 +41,10 @@
   },
   {
    "id": "shorts-maker",
-   "state": "idle",
-   "message": "",
-   "outputs": []
+   "state": "skipped",
+   "message": "쇼츠 요청 없음",
+   "outputs": [],
+   "finished": "10:31"
   }
  ],
  "log": [
@@ -66,6 +67,11 @@
    "time": "10:31",
    "agent": "image-maker",
    "text": "정보 카드 1장. 블로거 사진 폴더 없음"
+  },
+  {
+   "time": "10:31",
+   "agent": "shorts-maker",
+   "text": "쇼츠 요청 없음"
   }
  ],
  "tts": {
